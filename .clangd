@@ -1,0 +1,7 @@
+CompileFlags:
+  Add:
+    - "-Iexternal/glad/include"
+    - "-Isrc"
+Diagnostics:
+  Suppress:
+    - "unknown-warning-option"

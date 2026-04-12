@@ -153,293 +153,29 @@ external/glad/src/glad.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/external/glad/src/glad.c.s
 .PHONY : external/glad/src/glad.c.s
 
-src/app/Application.o: src/app/Application.cpp.o
-.PHONY : src/app/Application.o
-
-# target to build an object file
-src/app/Application.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/app/Application.cpp.o
-.PHONY : src/app/Application.cpp.o
-
-src/app/Application.i: src/app/Application.cpp.i
-.PHONY : src/app/Application.i
-
-# target to preprocess a source file
-src/app/Application.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/app/Application.cpp.i
-.PHONY : src/app/Application.cpp.i
-
-src/app/Application.s: src/app/Application.cpp.s
-.PHONY : src/app/Application.s
-
-# target to generate assembly for a file
-src/app/Application.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/app/Application.cpp.s
-.PHONY : src/app/Application.cpp.s
-
-src/core/FileIO.o: src/core/FileIO.cpp.o
-.PHONY : src/core/FileIO.o
-
-# target to build an object file
-src/core/FileIO.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/core/FileIO.cpp.o
-.PHONY : src/core/FileIO.cpp.o
-
-src/core/FileIO.i: src/core/FileIO.cpp.i
-.PHONY : src/core/FileIO.i
-
-# target to preprocess a source file
-src/core/FileIO.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/core/FileIO.cpp.i
-.PHONY : src/core/FileIO.cpp.i
-
-src/core/FileIO.s: src/core/FileIO.cpp.s
-.PHONY : src/core/FileIO.s
-
-# target to generate assembly for a file
-src/core/FileIO.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/core/FileIO.cpp.s
-.PHONY : src/core/FileIO.cpp.s
-
-src/core/Log.o: src/core/Log.cpp.o
-.PHONY : src/core/Log.o
-
-# target to build an object file
-src/core/Log.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/core/Log.cpp.o
-.PHONY : src/core/Log.cpp.o
-
-src/core/Log.i: src/core/Log.cpp.i
-.PHONY : src/core/Log.i
-
-# target to preprocess a source file
-src/core/Log.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/core/Log.cpp.i
-.PHONY : src/core/Log.cpp.i
-
-src/core/Log.s: src/core/Log.cpp.s
-.PHONY : src/core/Log.s
-
-# target to generate assembly for a file
-src/core/Log.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/core/Log.cpp.s
-.PHONY : src/core/Log.cpp.s
-
-src/core/Time.o: src/core/Time.cpp.o
-.PHONY : src/core/Time.o
-
-# target to build an object file
-src/core/Time.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/core/Time.cpp.o
-.PHONY : src/core/Time.cpp.o
-
-src/core/Time.i: src/core/Time.cpp.i
-.PHONY : src/core/Time.i
-
-# target to preprocess a source file
-src/core/Time.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/core/Time.cpp.i
-.PHONY : src/core/Time.cpp.i
-
-src/core/Time.s: src/core/Time.cpp.s
-.PHONY : src/core/Time.s
-
-# target to generate assembly for a file
-src/core/Time.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/core/Time.cpp.s
-.PHONY : src/core/Time.cpp.s
-
-src/graphics/Camera.o: src/graphics/Camera.cpp.o
-.PHONY : src/graphics/Camera.o
-
-# target to build an object file
-src/graphics/Camera.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Camera.cpp.o
-.PHONY : src/graphics/Camera.cpp.o
-
-src/graphics/Camera.i: src/graphics/Camera.cpp.i
-.PHONY : src/graphics/Camera.i
-
-# target to preprocess a source file
-src/graphics/Camera.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Camera.cpp.i
-.PHONY : src/graphics/Camera.cpp.i
-
-src/graphics/Camera.s: src/graphics/Camera.cpp.s
-.PHONY : src/graphics/Camera.s
-
-# target to generate assembly for a file
-src/graphics/Camera.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Camera.cpp.s
-.PHONY : src/graphics/Camera.cpp.s
-
-src/graphics/Framebuffer.o: src/graphics/Framebuffer.cpp.o
-.PHONY : src/graphics/Framebuffer.o
-
-# target to build an object file
-src/graphics/Framebuffer.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Framebuffer.cpp.o
-.PHONY : src/graphics/Framebuffer.cpp.o
-
-src/graphics/Framebuffer.i: src/graphics/Framebuffer.cpp.i
-.PHONY : src/graphics/Framebuffer.i
-
-# target to preprocess a source file
-src/graphics/Framebuffer.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Framebuffer.cpp.i
-.PHONY : src/graphics/Framebuffer.cpp.i
-
-src/graphics/Framebuffer.s: src/graphics/Framebuffer.cpp.s
-.PHONY : src/graphics/Framebuffer.s
-
-# target to generate assembly for a file
-src/graphics/Framebuffer.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Framebuffer.cpp.s
-.PHONY : src/graphics/Framebuffer.cpp.s
-
-src/graphics/FullscreenPass.o: src/graphics/FullscreenPass.cpp.o
-.PHONY : src/graphics/FullscreenPass.o
-
-# target to build an object file
-src/graphics/FullscreenPass.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/FullscreenPass.cpp.o
-.PHONY : src/graphics/FullscreenPass.cpp.o
-
-src/graphics/FullscreenPass.i: src/graphics/FullscreenPass.cpp.i
-.PHONY : src/graphics/FullscreenPass.i
-
-# target to preprocess a source file
-src/graphics/FullscreenPass.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/FullscreenPass.cpp.i
-.PHONY : src/graphics/FullscreenPass.cpp.i
-
-src/graphics/FullscreenPass.s: src/graphics/FullscreenPass.cpp.s
-.PHONY : src/graphics/FullscreenPass.s
-
-# target to generate assembly for a file
-src/graphics/FullscreenPass.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/FullscreenPass.cpp.s
-.PHONY : src/graphics/FullscreenPass.cpp.s
-
-src/graphics/Mesh.o: src/graphics/Mesh.cpp.o
-.PHONY : src/graphics/Mesh.o
-
-# target to build an object file
-src/graphics/Mesh.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Mesh.cpp.o
-.PHONY : src/graphics/Mesh.cpp.o
-
-src/graphics/Mesh.i: src/graphics/Mesh.cpp.i
-.PHONY : src/graphics/Mesh.i
-
-# target to preprocess a source file
-src/graphics/Mesh.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Mesh.cpp.i
-.PHONY : src/graphics/Mesh.cpp.i
-
-src/graphics/Mesh.s: src/graphics/Mesh.cpp.s
-.PHONY : src/graphics/Mesh.s
-
-# target to generate assembly for a file
-src/graphics/Mesh.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Mesh.cpp.s
-.PHONY : src/graphics/Mesh.cpp.s
-
-src/graphics/Program.o: src/graphics/Program.cpp.o
-.PHONY : src/graphics/Program.o
-
-# target to build an object file
-src/graphics/Program.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Program.cpp.o
-.PHONY : src/graphics/Program.cpp.o
-
-src/graphics/Program.i: src/graphics/Program.cpp.i
-.PHONY : src/graphics/Program.i
-
-# target to preprocess a source file
-src/graphics/Program.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Program.cpp.i
-.PHONY : src/graphics/Program.cpp.i
-
-src/graphics/Program.s: src/graphics/Program.cpp.s
-.PHONY : src/graphics/Program.s
-
-# target to generate assembly for a file
-src/graphics/Program.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Program.cpp.s
-.PHONY : src/graphics/Program.cpp.s
-
-src/graphics/Shader.o: src/graphics/Shader.cpp.o
-.PHONY : src/graphics/Shader.o
-
-# target to build an object file
-src/graphics/Shader.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Shader.cpp.o
-.PHONY : src/graphics/Shader.cpp.o
-
-src/graphics/Shader.i: src/graphics/Shader.cpp.i
-.PHONY : src/graphics/Shader.i
-
-# target to preprocess a source file
-src/graphics/Shader.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Shader.cpp.i
-.PHONY : src/graphics/Shader.cpp.i
-
-src/graphics/Shader.s: src/graphics/Shader.cpp.s
-.PHONY : src/graphics/Shader.s
-
-# target to generate assembly for a file
-src/graphics/Shader.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/graphics/Shader.cpp.s
-.PHONY : src/graphics/Shader.cpp.s
-
-src/main.o: src/main.cpp.o
+src/main.o: src/main.c.o
 .PHONY : src/main.o
 
 # target to build an object file
-src/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/main.cpp.o
-.PHONY : src/main.cpp.o
+src/main.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/main.c.o
+.PHONY : src/main.c.o
 
-src/main.i: src/main.cpp.i
+src/main.i: src/main.c.i
 .PHONY : src/main.i
 
 # target to preprocess a source file
-src/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/main.cpp.i
-.PHONY : src/main.cpp.i
+src/main.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/main.c.i
+.PHONY : src/main.c.i
 
-src/main.s: src/main.cpp.s
+src/main.s: src/main.c.s
 .PHONY : src/main.s
 
 # target to generate assembly for a file
-src/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/main.cpp.s
-.PHONY : src/main.cpp.s
-
-src/scene/ChamberGenerator.o: src/scene/ChamberGenerator.cpp.o
-.PHONY : src/scene/ChamberGenerator.o
-
-# target to build an object file
-src/scene/ChamberGenerator.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/scene/ChamberGenerator.cpp.o
-.PHONY : src/scene/ChamberGenerator.cpp.o
-
-src/scene/ChamberGenerator.i: src/scene/ChamberGenerator.cpp.i
-.PHONY : src/scene/ChamberGenerator.i
-
-# target to preprocess a source file
-src/scene/ChamberGenerator.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/scene/ChamberGenerator.cpp.i
-.PHONY : src/scene/ChamberGenerator.cpp.i
-
-src/scene/ChamberGenerator.s: src/scene/ChamberGenerator.cpp.s
-.PHONY : src/scene/ChamberGenerator.s
-
-# target to generate assembly for a file
-src/scene/ChamberGenerator.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/scene/ChamberGenerator.cpp.s
-.PHONY : src/scene/ChamberGenerator.cpp.s
+src/main.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/src/main.c.s
+.PHONY : src/main.c.s
 
 # Help Target
 help:
@@ -453,42 +189,9 @@ help:
 	@echo "... external/glad/src/glad.o"
 	@echo "... external/glad/src/glad.i"
 	@echo "... external/glad/src/glad.s"
-	@echo "... src/app/Application.o"
-	@echo "... src/app/Application.i"
-	@echo "... src/app/Application.s"
-	@echo "... src/core/FileIO.o"
-	@echo "... src/core/FileIO.i"
-	@echo "... src/core/FileIO.s"
-	@echo "... src/core/Log.o"
-	@echo "... src/core/Log.i"
-	@echo "... src/core/Log.s"
-	@echo "... src/core/Time.o"
-	@echo "... src/core/Time.i"
-	@echo "... src/core/Time.s"
-	@echo "... src/graphics/Camera.o"
-	@echo "... src/graphics/Camera.i"
-	@echo "... src/graphics/Camera.s"
-	@echo "... src/graphics/Framebuffer.o"
-	@echo "... src/graphics/Framebuffer.i"
-	@echo "... src/graphics/Framebuffer.s"
-	@echo "... src/graphics/FullscreenPass.o"
-	@echo "... src/graphics/FullscreenPass.i"
-	@echo "... src/graphics/FullscreenPass.s"
-	@echo "... src/graphics/Mesh.o"
-	@echo "... src/graphics/Mesh.i"
-	@echo "... src/graphics/Mesh.s"
-	@echo "... src/graphics/Program.o"
-	@echo "... src/graphics/Program.i"
-	@echo "... src/graphics/Program.s"
-	@echo "... src/graphics/Shader.o"
-	@echo "... src/graphics/Shader.i"
-	@echo "... src/graphics/Shader.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
-	@echo "... src/scene/ChamberGenerator.o"
-	@echo "... src/scene/ChamberGenerator.i"
-	@echo "... src/scene/ChamberGenerator.s"
 .PHONY : help
 
 

@@ -1,79 +1,13 @@
 [
 {
   "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/main.cpp.o -c /Users/kafka/Workspace/project/aleph/src/main.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/main.cpp",
-  "output": "CMakeFiles/aleph.dir/src/main.cpp.o"
+  "command": "/usr/bin/cc -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -arch arm64 -o CMakeFiles/aleph.dir/src/main.c.o -c /Users/kafka/Workspace/project/aleph/src/main.c",
+  "file": "/Users/kafka/Workspace/project/aleph/src/main.c",
+  "output": "CMakeFiles/aleph.dir/src/main.c.o"
 },
 {
   "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/app/Application.cpp.o -c /Users/kafka/Workspace/project/aleph/src/app/Application.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/app/Application.cpp",
-  "output": "CMakeFiles/aleph.dir/src/app/Application.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/core/FileIO.cpp.o -c /Users/kafka/Workspace/project/aleph/src/core/FileIO.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/core/FileIO.cpp",
-  "output": "CMakeFiles/aleph.dir/src/core/FileIO.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/core/Log.cpp.o -c /Users/kafka/Workspace/project/aleph/src/core/Log.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/core/Log.cpp",
-  "output": "CMakeFiles/aleph.dir/src/core/Log.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/core/Time.cpp.o -c /Users/kafka/Workspace/project/aleph/src/core/Time.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/core/Time.cpp",
-  "output": "CMakeFiles/aleph.dir/src/core/Time.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/graphics/Camera.cpp.o -c /Users/kafka/Workspace/project/aleph/src/graphics/Camera.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/graphics/Camera.cpp",
-  "output": "CMakeFiles/aleph.dir/src/graphics/Camera.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/graphics/Framebuffer.cpp.o -c /Users/kafka/Workspace/project/aleph/src/graphics/Framebuffer.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/graphics/Framebuffer.cpp",
-  "output": "CMakeFiles/aleph.dir/src/graphics/Framebuffer.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/graphics/FullscreenPass.cpp.o -c /Users/kafka/Workspace/project/aleph/src/graphics/FullscreenPass.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/graphics/FullscreenPass.cpp",
-  "output": "CMakeFiles/aleph.dir/src/graphics/FullscreenPass.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/graphics/Mesh.cpp.o -c /Users/kafka/Workspace/project/aleph/src/graphics/Mesh.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/graphics/Mesh.cpp",
-  "output": "CMakeFiles/aleph.dir/src/graphics/Mesh.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/graphics/Program.cpp.o -c /Users/kafka/Workspace/project/aleph/src/graphics/Program.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/graphics/Program.cpp",
-  "output": "CMakeFiles/aleph.dir/src/graphics/Program.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/graphics/Shader.cpp.o -c /Users/kafka/Workspace/project/aleph/src/graphics/Shader.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/graphics/Shader.cpp",
-  "output": "CMakeFiles/aleph.dir/src/graphics/Shader.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/c++ -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/src/scene/ChamberGenerator.cpp.o -c /Users/kafka/Workspace/project/aleph/src/scene/ChamberGenerator.cpp",
-  "file": "/Users/kafka/Workspace/project/aleph/src/scene/ChamberGenerator.cpp",
-  "output": "CMakeFiles/aleph.dir/src/scene/ChamberGenerator.cpp.o"
-},
-{
-  "directory": "/Users/kafka/Workspace/project/aleph/build",
-  "command": "/usr/bin/cc -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/aleph.dir/external/glad/src/glad.c.o -c /Users/kafka/Workspace/project/aleph/external/glad/src/glad.c",
+  "command": "/usr/bin/cc -DALEPH_ASSET_DIR=\\\"/Users/kafka/Workspace/project/aleph/assets\\\" -I/Users/kafka/Workspace/project/aleph/src -I/Users/kafka/Workspace/project/aleph/external/glad/include -iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -isystem /opt/homebrew/include -g -arch arm64 -o CMakeFiles/aleph.dir/external/glad/src/glad.c.o -c /Users/kafka/Workspace/project/aleph/external/glad/src/glad.c",
   "file": "/Users/kafka/Workspace/project/aleph/external/glad/src/glad.c",
   "output": "CMakeFiles/aleph.dir/external/glad/src/glad.c.o"
 }
