@@ -72,24 +72,38 @@ include CMakeFiles/aleph.dir/flags.make
 CMakeFiles/aleph.dir/codegen:
 .PHONY : CMakeFiles/aleph.dir/codegen
 
-CMakeFiles/aleph.dir/src/main.c.o: CMakeFiles/aleph.dir/flags.make
-CMakeFiles/aleph.dir/src/main.c.o: /Users/kafka/Workspace/project/aleph/src/main.c
-CMakeFiles/aleph.dir/src/main.c.o: CMakeFiles/aleph.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/aleph.dir/src/main.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/aleph.dir/src/main.c.o -MF CMakeFiles/aleph.dir/src/main.c.o.d -o CMakeFiles/aleph.dir/src/main.c.o -c /Users/kafka/Workspace/project/aleph/src/main.c
+CMakeFiles/aleph.dir/src/main.cpp.o: CMakeFiles/aleph.dir/flags.make
+CMakeFiles/aleph.dir/src/main.cpp.o: /Users/kafka/Workspace/project/aleph/src/main.cpp
+CMakeFiles/aleph.dir/src/main.cpp.o: CMakeFiles/aleph.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/aleph.dir/src/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/aleph.dir/src/main.cpp.o -MF CMakeFiles/aleph.dir/src/main.cpp.o.d -o CMakeFiles/aleph.dir/src/main.cpp.o -c /Users/kafka/Workspace/project/aleph/src/main.cpp
 
-CMakeFiles/aleph.dir/src/main.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/aleph.dir/src/main.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /Users/kafka/Workspace/project/aleph/src/main.c > CMakeFiles/aleph.dir/src/main.c.i
+CMakeFiles/aleph.dir/src/main.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/aleph.dir/src/main.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/kafka/Workspace/project/aleph/src/main.cpp > CMakeFiles/aleph.dir/src/main.cpp.i
 
-CMakeFiles/aleph.dir/src/main.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/aleph.dir/src/main.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /Users/kafka/Workspace/project/aleph/src/main.c -o CMakeFiles/aleph.dir/src/main.c.s
+CMakeFiles/aleph.dir/src/main.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/aleph.dir/src/main.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/kafka/Workspace/project/aleph/src/main.cpp -o CMakeFiles/aleph.dir/src/main.cpp.s
+
+CMakeFiles/aleph.dir/src/Shader.cpp.o: CMakeFiles/aleph.dir/flags.make
+CMakeFiles/aleph.dir/src/Shader.cpp.o: /Users/kafka/Workspace/project/aleph/src/Shader.cpp
+CMakeFiles/aleph.dir/src/Shader.cpp.o: CMakeFiles/aleph.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/aleph.dir/src/Shader.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/aleph.dir/src/Shader.cpp.o -MF CMakeFiles/aleph.dir/src/Shader.cpp.o.d -o CMakeFiles/aleph.dir/src/Shader.cpp.o -c /Users/kafka/Workspace/project/aleph/src/Shader.cpp
+
+CMakeFiles/aleph.dir/src/Shader.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/aleph.dir/src/Shader.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/kafka/Workspace/project/aleph/src/Shader.cpp > CMakeFiles/aleph.dir/src/Shader.cpp.i
+
+CMakeFiles/aleph.dir/src/Shader.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/aleph.dir/src/Shader.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/kafka/Workspace/project/aleph/src/Shader.cpp -o CMakeFiles/aleph.dir/src/Shader.cpp.s
 
 CMakeFiles/aleph.dir/external/glad/src/glad.c.o: CMakeFiles/aleph.dir/flags.make
 CMakeFiles/aleph.dir/external/glad/src/glad.c.o: /Users/kafka/Workspace/project/aleph/external/glad/src/glad.c
 CMakeFiles/aleph.dir/external/glad/src/glad.c.o: CMakeFiles/aleph.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/aleph.dir/external/glad/src/glad.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/aleph.dir/external/glad/src/glad.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/aleph.dir/external/glad/src/glad.c.o -MF CMakeFiles/aleph.dir/external/glad/src/glad.c.o.d -o CMakeFiles/aleph.dir/external/glad/src/glad.c.o -c /Users/kafka/Workspace/project/aleph/external/glad/src/glad.c
 
 CMakeFiles/aleph.dir/external/glad/src/glad.c.i: cmake_force
@@ -102,20 +116,22 @@ CMakeFiles/aleph.dir/external/glad/src/glad.c.s: cmake_force
 
 # Object files for target aleph
 aleph_OBJECTS = \
-"CMakeFiles/aleph.dir/src/main.c.o" \
+"CMakeFiles/aleph.dir/src/main.cpp.o" \
+"CMakeFiles/aleph.dir/src/Shader.cpp.o" \
 "CMakeFiles/aleph.dir/external/glad/src/glad.c.o"
 
 # External object files for target aleph
 aleph_EXTERNAL_OBJECTS =
 
-aleph: CMakeFiles/aleph.dir/src/main.c.o
+aleph: CMakeFiles/aleph.dir/src/main.cpp.o
+aleph: CMakeFiles/aleph.dir/src/Shader.cpp.o
 aleph: CMakeFiles/aleph.dir/external/glad/src/glad.c.o
 aleph: CMakeFiles/aleph.dir/build.make
 aleph: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework
 aleph: /opt/homebrew/lib/libglfw.3.4.dylib
 aleph: /opt/homebrew/lib/libglm.dylib
 aleph: CMakeFiles/aleph.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking C executable aleph"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable aleph"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/aleph.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

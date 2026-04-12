@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.25)
 project(aleph
     VERSION 0.1.0
     DESCRIPTION "The Aleph - real-time volumetric simulation scaffold"
-    LANGUAGES C)
+    LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -26,12 +26,14 @@ if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/glad/src/glad.c")
 endif()
 
 add_executable(aleph
-    src/main.c
+    src/main.cpp
+    src/Shader.cpp
 )
 
 target_include_directories(aleph
     PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/src
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+    PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/external/glad/include
 )
 

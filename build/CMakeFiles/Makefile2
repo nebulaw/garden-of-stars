@@ -85,12 +85,12 @@ clean: CMakeFiles/aleph.dir/clean
 CMakeFiles/aleph.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=1,2,3 "Built target aleph"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=1,2,3,4 "Built target aleph"
 .PHONY : CMakeFiles/aleph.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/aleph.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/kafka/Workspace/project/aleph/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/kafka/Workspace/project/aleph/build/CMakeFiles 4
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/aleph.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/kafka/Workspace/project/aleph/build/CMakeFiles 0
 .PHONY : CMakeFiles/aleph.dir/rule
@@ -102,7 +102,7 @@ aleph: CMakeFiles/aleph.dir/rule
 # codegen rule for target.
 CMakeFiles/aleph.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/aleph.dir/build.make CMakeFiles/aleph.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target aleph"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles --progress-num=1,2,3,4 "Finished codegen for target aleph"
 .PHONY : CMakeFiles/aleph.dir/codegen
 
 # clean rule for target.
