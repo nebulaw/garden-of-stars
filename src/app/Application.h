@@ -66,6 +66,8 @@ private:
     glm::vec3 m_alephCenter = glm::vec3(0.0f, 1.1f, 0.0f);
     float m_alephRadius = 1.2f;
     float m_bloomStrength = 0.72f;
+    int m_recursionIterations = 5;
+    float m_recursionGain = 0.62f;
     int m_debugMode = 0;
 };
 

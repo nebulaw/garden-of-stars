@@ -161,6 +161,8 @@ void Application::renderFrame() {
     m_sceneProgram->setUniform("uCameraPosition", m_camera->position());
     m_sceneProgram->setUniform("uAlephCenter", m_alephCenter);
     m_sceneProgram->setUniform("uAlephRadius", m_alephRadius);
+    m_sceneProgram->setUniform("uRecursionIterations", m_recursionIterations);
+    m_sceneProgram->setUniform("uRecursionGain", m_recursionGain);
     m_sceneProgram->setUniform("uDebugMode", m_debugMode);
     m_sceneProgram->setUniformMat4("uInvViewProjection", invViewProjection);
     glActiveTexture(GL_TEXTURE1);
