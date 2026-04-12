@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <math.h>
 
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
@@ -37,9 +38,9 @@ const char *vertex_shader_source =
 
 const char *fragment_shader_source = "#version 410 core\n"
                                      "out vec4 FragColor;\n"
-                                     "in vec4 vertexColor;\n"
+                                     "uniform vec4 outColor;\n"
                                      "void main() {\n"
-                                     "  FragColor = vertexColor;\n"
+                                     "  FragColor = outColor;\n"
                                      "}\0";
 
 int main() {
@@ -129,12 +130,25 @@ int main() {
   }
 
   while (!glfwWindowShouldClose(window)) {
+    // process some input
     process_input(window);
 
+    // clear the screen
     glClearColor(0.20f, 0.1f, 0.4f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
+    // shader activation
     glUseProgram(shader_program);
+
+    // updating uniform value
+    float time_value = glfwGetTime();
+    float magenta_value = sin(time_value) / 2.0f + 0.2f;
+    int vertex_color_location =
+        glGetUniformLocation(shader_program, "outColor");
+    glUniform4f(vertex_color_location, magenta_value * 0.04f, 0.0f,
+                magenta_value * 0.2f, 1.0f);
+
+    // rendering the triangle
     glBindVertexArray(VAO);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 

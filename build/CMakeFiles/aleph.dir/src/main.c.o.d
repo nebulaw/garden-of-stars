@@ -39,6 +39,7 @@ CMakeFiles/aleph.dir/src/main.c.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_ssize_t.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/secure/_stdio.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/secure/_common.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/math.h \
   /Users/kafka/Workspace/project/aleph/external/glad/include/glad/glad.h \
   /Users/kafka/Workspace/project/aleph/external/glad/include/KHR/khrplatform.h \
   /Library/Developer/CommandLineTools/usr/lib/clang/17/include/stdint.h \
