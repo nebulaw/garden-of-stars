@@ -1,6 +1,7 @@
 #ifndef ALEPH_VOLUME_ALEPH_GLSL
 #define ALEPH_VOLUME_ALEPH_GLSL
 
+#include "recursive_map.glsl"
 #include "worlds.glsl"
 
 struct VolumeSample {
@@ -35,6 +36,7 @@ VolumeSample sampleAlephField(vec3 position, vec3 direction, vec3 center, float 
     WorldFragmentSample oceanic = oceanicWorld(local, radius, time);
     WorldFragmentSample lattice = latticeWorld(local, radius);
     WorldFragmentSample corridor = corridorWorld(local, radius);
+    RecursiveSample recursive = sampleRecursiveContainment(local, radius, time);
 
     float density = radialCore * (0.55 + 0.45 * harmonic);
     density += 0.18 * shellInterference;
@@ -44,6 +46,7 @@ VolumeSample sampleAlephField(vec3 position, vec3 direction, vec3 center, float 
     density += oceanic.density * weights.y;
     density += lattice.density * weights.z;
     density += corridor.density * weights.w;
+    density += recursive.density;
     density = max(density, 0.0);
 
     vec3 cool = vec3(0.20, 0.42, 1.10);
@@ -56,6 +59,7 @@ VolumeSample sampleAlephField(vec3 position, vec3 direction, vec3 center, float 
     emission += oceanic.emission * weights.y;
     emission += lattice.emission * weights.z;
     emission += corridor.emission * weights.w;
+    emission += recursive.emission;
 
     float outerFade = smoothstep(1.4, 0.15, radius);
     density *= outerFade;
