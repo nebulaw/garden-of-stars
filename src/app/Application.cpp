@@ -161,6 +161,7 @@ void Application::renderFrame() {
     m_sceneProgram->setUniform("uCameraPosition", m_camera->position());
     m_sceneProgram->setUniform("uAlephCenter", m_alephCenter);
     m_sceneProgram->setUniform("uAlephRadius", m_alephRadius);
+    m_sceneProgram->setUniform("uDebugMode", m_debugMode);
     m_sceneProgram->setUniformMat4("uInvViewProjection", invViewProjection);
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, m_volumeDepthCopy);
@@ -196,6 +197,8 @@ void Application::handleInput() {
         m_reloadRequested = true;
     }
     wasReloadPressed = isReloadPressed;
+
+    setDebugModeFromInput();
 
     const bool orbitPressed = glfwGetMouseButton(m_window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
     double cursorX = 0.0;
@@ -285,6 +288,22 @@ void Application::onScroll(double yOffset) {
 void Application::updateCamera(float deltaSeconds) {
     if (m_camera != nullptr) {
         m_camera->update(deltaSeconds);
+    }
+}
+
+void Application::setDebugModeFromInput() {
+    if (glfwGetKey(m_window, GLFW_KEY_1) == GLFW_PRESS) {
+        m_debugMode = 0;
+    } else if (glfwGetKey(m_window, GLFW_KEY_2) == GLFW_PRESS) {
+        m_debugMode = 1;
+    } else if (glfwGetKey(m_window, GLFW_KEY_3) == GLFW_PRESS) {
+        m_debugMode = 2;
+    } else if (glfwGetKey(m_window, GLFW_KEY_4) == GLFW_PRESS) {
+        m_debugMode = 3;
+    } else if (glfwGetKey(m_window, GLFW_KEY_5) == GLFW_PRESS) {
+        m_debugMode = 4;
+    } else if (glfwGetKey(m_window, GLFW_KEY_6) == GLFW_PRESS) {
+        m_debugMode = 5;
     }
 }
 

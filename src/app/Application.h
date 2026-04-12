@@ -41,6 +41,7 @@ private:
     void resizeVolumeDepthCopy(int width, int height);
     void shutdown() noexcept;
     void updateCamera(float deltaSeconds);
+    void setDebugModeFromInput();
 
     GLFWwindow* m_window = nullptr;
     int m_windowWidth = 1280;
@@ -65,6 +66,7 @@ private:
     glm::vec3 m_alephCenter = glm::vec3(0.0f, 1.1f, 0.0f);
     float m_alephRadius = 1.2f;
     float m_bloomStrength = 0.72f;
+    int m_debugMode = 0;
 };
 
 }  // namespace aleph

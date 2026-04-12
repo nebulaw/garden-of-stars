@@ -11,12 +11,44 @@ uniform float uTime;
 uniform vec3 uCameraPosition;
 uniform vec3 uAlephCenter;
 uniform float uAlephRadius;
+uniform int uDebugMode;
 uniform mat4 uInvViewProjection;
 uniform sampler2D uSceneDepth;
 
 const int kStepCount = 48;
 const float kExtinctionScale = 1.45;
 const float kMinTransmittance = 0.02;
+
+vec3 falseColor(float t) {
+    t = saturate(t);
+    vec3 a = vec3(0.02, 0.04, 0.10);
+    vec3 b = vec3(0.05, 0.45, 1.15);
+    vec3 c = vec3(0.20, 1.10, 0.78);
+    vec3 d = vec3(1.35, 0.78, 0.16);
+    if (t < 0.33) {
+        return mix(a, b, t / 0.33);
+    }
+    if (t < 0.66) {
+        return mix(b, c, (t - 0.33) / 0.33);
+    }
+    return mix(c, d, (t - 0.66) / 0.34);
+}
+
+vec3 motifIdColor(int motifId) {
+    if (motifId == 0) {
+        return vec3(0.12, 0.78, 1.0);
+    }
+    if (motifId == 1) {
+        return vec3(0.05, 0.95, 0.78);
+    }
+    if (motifId == 2) {
+        return vec3(1.0, 0.15, 0.42);
+    }
+    if (motifId == 3) {
+        return vec3(0.92, 0.84, 0.22);
+    }
+    return vec3(0.74, 0.34, 1.0);
+}
 
 bool intersectSphere(vec3 ro, vec3 rd, vec3 center, float radius, out float tEnter, out float tExit) {
     vec3 oc = ro - center;
@@ -82,7 +114,18 @@ void main() {
     float t = tEnter + ds * jitter;
 
     vec3 accum = vec3(0.0);
+    vec3 accumRecursive = vec3(0.0);
+    vec3 accumEmission = vec3(0.0);
+    vec3 accumRecursiveEmission = vec3(0.0);
+    vec4 accumWeightsA = vec4(0.0);
+    float accumWeightCorridor = 0.0;
     float transmittance = 1.0;
+    float densityIntegral = 0.0;
+    float coreDensityIntegral = 0.0;
+    float extinctionWeighted = 0.0;
+    float extinctionGradient = 0.0;
+    float extinctionWeightSum = 0.0;
+    float previousSigmaT = -1.0;
 
     for (int i = 0; i < kStepCount; ++i) {
         if (t >= tExit || transmittance < kMinTransmittance) {
@@ -93,8 +136,22 @@ void main() {
         VolumeSample sampleValue = sampleAlephField(samplePosition, rd, uAlephCenter, uTime);
         float sigmaT = sampleValue.density * kExtinctionScale;
         float alpha = 1.0 - exp(-sigmaT * ds);
+        float sampleWeight = transmittance * alpha;
 
-        accum += transmittance * alpha * sampleValue.emission;
+        accum += sampleWeight * sampleValue.emission;
+        accumRecursive += sampleWeight * vec3(sampleValue.recursiveDensity);
+        accumEmission += sampleWeight * sampleValue.emission;
+        accumRecursiveEmission += sampleWeight * sampleValue.recursiveEmission;
+        accumWeightsA += sampleWeight * sampleValue.motifWeights;
+        accumWeightCorridor += sampleWeight * sampleValue.corridorWeight;
+        densityIntegral += sampleValue.density * ds;
+        coreDensityIntegral += sampleValue.coreDensity * ds;
+        extinctionWeighted += sampleWeight * sigmaT;
+        extinctionWeightSum += sampleWeight;
+        if (previousSigmaT >= 0.0) {
+            extinctionGradient += sampleWeight * abs(sigmaT - previousSigmaT);
+        }
+        previousSigmaT = sigmaT;
         transmittance *= (1.0 - alpha);
         t += ds;
     }
@@ -104,5 +161,49 @@ void main() {
         discard;
     }
 
-    fragColor = vec4(accum, opacity);
+    vec3 debugColor = accum;
+    if (uDebugMode == 1) {
+        float densityView = 1.0 - exp(-coreDensityIntegral * 2.4);
+        debugColor = falseColor(densityView);
+    } else if (uDebugMode == 2) {
+        float averageSigma = extinctionWeighted / max(extinctionWeightSum, 1e-4);
+        float gradientView = 1.0 - exp(-extinctionGradient * 18.0);
+        float fieldView = 1.0 - exp(-averageSigma * 0.55);
+        debugColor = mix(vec3(0.03, 0.05, 0.09), vec3(0.16, 0.48, 0.92), fieldView);
+        debugColor += vec3(1.0, 0.92, 0.55) * gradientView;
+        debugColor *= 0.85 + 0.15 * (1.0 - transmittance);
+    } else if (uDebugMode == 3) {
+        float totalWeight = dot(accumWeightsA, vec4(1.0)) + accumWeightCorridor;
+        vec4 normalizedWeightsA = accumWeightsA / max(totalWeight, 1e-4);
+        float normalizedCorridor = accumWeightCorridor / max(totalWeight, 1e-4);
+        int dominantId = 0;
+        float dominantWeight = normalizedWeightsA.x;
+        if (normalizedWeightsA.y > dominantWeight) {
+            dominantId = 1;
+            dominantWeight = normalizedWeightsA.y;
+        }
+        if (normalizedWeightsA.z > dominantWeight) {
+            dominantId = 2;
+            dominantWeight = normalizedWeightsA.z;
+        }
+        if (normalizedWeightsA.w > dominantWeight) {
+            dominantId = 3;
+            dominantWeight = normalizedWeightsA.w;
+        }
+        if (normalizedCorridor > dominantWeight) {
+            dominantId = 4;
+            dominantWeight = normalizedCorridor;
+        }
+        float confidence = saturate((dominantWeight - 0.2) / 0.45);
+        debugColor = mix(vec3(0.08, 0.08, 0.1), motifIdColor(dominantId), confidence);
+        debugColor *= 0.5 + 0.5 * (1.0 - transmittance);
+    } else if (uDebugMode == 4) {
+        float recursiveView = 1.0 - exp(-dot(accumRecursive, vec3(0.3333)) * 10.0);
+        debugColor = mix(vec3(0.02, 0.015, 0.04), vec3(0.95, 0.78, 1.0), recursiveView);
+    } else if (uDebugMode == 5) {
+        vec3 recursiveView = accumRecursiveEmission / max(opacity, 1e-4);
+        debugColor = pow(recursiveView / (vec3(1.0) + recursiveView), vec3(0.85));
+    }
+
+    fragColor = vec4(debugColor, opacity);
 }

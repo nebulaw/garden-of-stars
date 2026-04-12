@@ -7,6 +7,12 @@
 struct VolumeSample {
     vec3 emission;
     float density;
+    float coreDensity;
+    vec3 motifColor;
+    float recursiveDensity;
+    vec3 recursiveEmission;
+    vec4 motifWeights;
+    float corridorWeight;
 };
 
 float hash13(vec3 p) {
@@ -24,7 +30,7 @@ VolumeSample sampleAlephField(vec3 position, vec3 direction, vec3 center, float 
     vec3 local = position - center;
     float radius = length(local);
     vec3 localDir = radius > 1e-4 ? local / radius : vec3(0.0, 1.0, 0.0);
-    vec4 weights = angularWeights(direction);
+    WorldBlendWeights weights = angularWeights(direction);
 
     float radialCompression = exp(-2.35 * pow(radius, 1.35));
     float radialCore = exp(-2.8 * radius * radius);
@@ -38,20 +44,24 @@ VolumeSample sampleAlephField(vec3 position, vec3 direction, vec3 center, float 
     WorldFragmentSample stellar = stellarWorld(local, radius);
     WorldFragmentSample oceanic = oceanicWorld(local, radius, time);
     WorldFragmentSample lattice = latticeWorld(local, radius);
+    WorldFragmentSample cellular = cellularWorld(local, radius, time);
     WorldFragmentSample corridor = corridorWorld(local, radius);
     RecursiveSample recursive = sampleRecursiveContainment(local, radius, time);
 
-    float density = radialCompression * (0.5 + 0.5 * warped);
-    density += radialCore * (0.32 + 0.28 * harmonic);
-    density += 0.24 * shellInterference;
-    density *= directional;
-    density += spark * 0.12 * exp(-4.0 * radius);
-    density += fragmentGate * (
-        stellar.density * weights.x * 0.32 +
-        oceanic.density * weights.y * 0.28 +
-        lattice.density * weights.z * 0.24 +
-        corridor.density * weights.w * 0.26
+    float coreDensity = radialCompression * (0.5 + 0.5 * warped);
+    coreDensity += radialCore * (0.32 + 0.28 * harmonic);
+    coreDensity += 0.24 * shellInterference;
+    coreDensity *= directional;
+    coreDensity += spark * 0.12 * exp(-4.0 * radius);
+
+    float motifDensity = fragmentGate * (
+        stellar.density * weights.stellar * 0.30 +
+        oceanic.density * weights.oceanic * 0.27 +
+        lattice.density * weights.lattice * 0.23 +
+        cellular.density * weights.cellular * 0.25 +
+        corridor.density * weights.corridor * 0.26
     );
+    float density = coreDensity + motifDensity;
     density += recursive.density * fragmentGate * 0.55;
     density = max(density, 0.0);
 
@@ -62,18 +72,38 @@ VolumeSample sampleAlephField(vec3 position, vec3 direction, vec3 center, float 
     emission *= 0.32 + 1.28 * radialCompression + 0.42 * shellInterference;
     emission += vec3(1.45, 0.22, 2.25) * spark * 0.65;
     emission += fragmentGate * (
-        stellar.emission * weights.x * 0.36 +
-        oceanic.emission * weights.y * 0.34 +
-        lattice.emission * weights.z * 0.28 +
-        corridor.emission * weights.w * 0.30
+        stellar.emission * weights.stellar * 0.34 +
+        oceanic.emission * weights.oceanic * 0.32 +
+        lattice.emission * weights.lattice * 0.27 +
+        cellular.emission * weights.cellular * 0.29 +
+        corridor.emission * weights.corridor * 0.30
     );
     emission += recursive.emission * fragmentGate * 0.6;
 
     float outerFade = smoothstep(1.5, 0.5, radius);
+    coreDensity *= outerFade;
     density *= outerFade;
     emission *= outerFade;
 
-    return VolumeSample(emission, density);
+    vec3 motifColor =
+        vec3(0.12, 0.78, 1.0) * weights.stellar +
+        vec3(0.05, 0.95, 0.78) * weights.oceanic +
+        vec3(1.0, 0.15, 0.42) * weights.lattice +
+        vec3(0.92, 0.84, 0.22) * weights.cellular +
+        vec3(0.74, 0.34, 1.0) * weights.corridor;
+
+    vec4 motifWeights = vec4(weights.stellar, weights.oceanic, weights.lattice, weights.cellular);
+
+    return VolumeSample(
+        emission,
+        density,
+        coreDensity,
+        motifColor,
+        recursive.density * fragmentGate,
+        recursive.emission * fragmentGate,
+        motifWeights,
+        weights.corridor
+    );
 }
 
 #endif
