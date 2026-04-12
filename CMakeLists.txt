@@ -27,6 +27,7 @@ endif()
 
 add_executable(aleph
     src/main.cpp
+    src/Application.cpp
     src/Shader.cpp
 )
 

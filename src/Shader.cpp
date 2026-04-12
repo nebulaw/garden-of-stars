@@ -5,11 +5,9 @@
 #include <glad/glad.h>
 
 #include <fstream>
-#include <memory>
 #include <stdexcept>
 #include <string_view>
 #include <utility>
-#include <vector>
 
 namespace {
 class ScopedShader {

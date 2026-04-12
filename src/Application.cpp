@@ -1,0 +1,151 @@
+#include "Application.h"
+#include "Shader.h"
+
+#include <cstdio>
+#include <exception>
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+
+#include <filesystem>
+#include <memory>
+#include <stdexcept>
+
+float vertices[] = {
+    0.0f,  0.5f,  0.0f, 1.0f, 0.0f, 0.0f, // top middle
+    -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, // bottom left
+    0.5f,  -0.5f, 0.0f, 0.0f, 0.0f, 1.0f, // bottom right
+};
+
+unsigned int indices[] = {0, 1, 2};
+
+Application::Application() {
+  initWindow();
+  initGL();
+  initScene();
+}
+
+Application::~Application() { cleanup(); }
+
+int Application::run() {
+  while (!glfwWindowShouldClose(window_)) {
+    processInput();
+    renderFrame();
+    glfwSwapBuffers(window_);
+    glfwPollEvents();
+  }
+  return 0;
+}
+
+void Application::initWindow() {
+  if (!glfwInit()) {
+    throw std::runtime_error("Failed to initialize GLFW!");
+  }
+
+  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
+  glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+  glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+
+  window_ = glfwCreateWindow(400, 280, "Garden of Stars", NULL, NULL);
+  if (window_ == NULL) {
+    glfwTerminate();
+    throw std::runtime_error("Failed to create GLFW window!");
+  }
+
+  glfwMakeContextCurrent(window_);
+  glfwSetFramebufferSizeCallback(window_, frambufferSizeCallback);
+}
+
+void Application::initGL() {
+  if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+    throw std::runtime_error("Failed to initialize GLAD!");
+  }
+
+  int framebufferWidth = 0;
+  int framebufferHeight = 0;
+  glfwGetFramebufferSize(window_, &framebufferWidth, &framebufferHeight);
+  frambufferSizeCallback(window_, framebufferWidth, framebufferHeight);
+}
+
+void Application::initScene() {
+  glGenVertexArrays(1, &vao_);
+  glGenBuffers(1, &vbo_);
+  glGenBuffers(1, &ebo_);
+
+  glBindVertexArray(vao_);
+
+  glBindBuffer(GL_ARRAY_BUFFER, vbo_);
+  glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo_);
+  glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices,
+               GL_STATIC_DRAW);
+
+  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)0);
+  glEnableVertexAttribArray(0);
+
+  glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float),
+                        (void *)(3 * sizeof(float)));
+  glEnableVertexAttribArray(1);
+
+  shader_ = std::make_unique<Shader>(std::filesystem::path(ALEPH_ASSET_DIR) /
+                                         "shaders" / "triangle_vertex.vert",
+                                     std::filesystem::path(ALEPH_ASSET_DIR) /
+                                         "shaders" / "triangle_fragment.frag");
+}
+
+void Application::processInput() {
+  if (glfwGetKey(window_, GLFW_KEY_ESCAPE) == GLFW_PRESS ||
+      glfwGetKey(window_, GLFW_KEY_Q) == GLFW_PRESS) {
+    glfwSetWindowShouldClose(window_, 1);
+  }
+
+  const bool reloadIsDown = glfwGetKey(window_, GLFW_KEY_R) == GLFW_PRESS;
+  if (reloadIsDown && !reloadWasDown_) {
+    try {
+      shader_->reload();
+    } catch (const std::exception &ex) {
+      std::fprintf(stderr, "Shader reload failed: %s\n", ex.what());
+    }
+  }
+  reloadWasDown_ = reloadIsDown;
+}
+
+void Application::renderFrame() {
+  glClearColor(0.2f, 0.1f, 0.4f, 1.0f);
+  glClear(GL_COLOR_BUFFER_BIT);
+
+  shader_->use();
+  glBindVertexArray(vao_);
+  glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, nullptr);
+}
+
+void Application::cleanup() noexcept {
+  shader_.reset();
+
+  if (vao_ != 0) {
+    glDeleteVertexArrays(1, &vao_);
+    vao_ = 0;
+  }
+
+  if (vbo_ != 0) {
+    glDeleteBuffers(1, &vbo_);
+    vbo_ = 0;
+  }
+
+  if (ebo_ != 0) {
+    glDeleteBuffers(1, &ebo_);
+    ebo_ = 0;
+  }
+
+  if (window_ != nullptr) {
+    glfwDestroyWindow(window_);
+    window_ = nullptr;
+  }
+
+  glfwTerminate();
+}
+
+void Application::frambufferSizeCallback(GLFWwindow *, int width, int height) {
+  glViewport(0, 0, width, height);
+}
