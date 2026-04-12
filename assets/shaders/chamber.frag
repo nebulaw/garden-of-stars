@@ -25,11 +25,11 @@ void main() {
     float falloff = 1.0 / (1.0 + 0.075 * alephDistance * alephDistance);
 
     float heightMask = saturate((fs_in.worldPosition.y + 1.0) / 8.0);
-    vec3 baseStone = mix(vec3(0.08, 0.085, 0.09), vec3(0.16, 0.165, 0.17), heightMask);
-    vec3 coolLift = vec3(0.03, 0.05, 0.07) * falloff * 0.6;
-    vec3 ambient = baseStone * 0.26;
-    vec3 direct = baseStone * diffuse * falloff * 1.7;
-    vec3 sheen = vec3(0.42, 0.48, 0.55) * specular * falloff * 0.35;
+    vec3 baseStone = mix(vec3(0.055, 0.058, 0.064), vec3(0.115, 0.118, 0.126), heightMask);
+    vec3 coolLift = vec3(0.012, 0.028, 0.046) * falloff * 0.42;
+    vec3 ambient = baseStone * 0.21;
+    vec3 direct = baseStone * diffuse * falloff * 1.2;
+    vec3 sheen = vec3(0.36, 0.42, 0.5) * specular * falloff * 0.22;
 
     fragColor = vec4(ambient + coolLift + direct + sheen, 1.0);
 }

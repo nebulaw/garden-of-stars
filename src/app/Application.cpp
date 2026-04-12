@@ -118,6 +118,8 @@ void Application::initResources() {
     m_camera->setViewport(m_windowWidth, m_windowHeight);
     m_fullscreenPass = std::make_unique<FullscreenPass>();
     m_hdrFramebuffer = std::make_unique<Framebuffer>(m_windowWidth, m_windowHeight);
+    m_bloomFramebufferA = std::make_unique<Framebuffer>(m_windowWidth / 2, m_windowHeight / 2);
+    m_bloomFramebufferB = std::make_unique<Framebuffer>(m_windowWidth / 2, m_windowHeight / 2);
     m_chamberMesh = std::make_unique<Mesh>(ChamberGenerator::build());
     reloadShaders();
 }
@@ -171,15 +173,21 @@ void Application::renderFrame() {
 
     glDisable(GL_BLEND);
 
+    renderBloom();
+
     Framebuffer::bindDefault();
     glViewport(0, 0, m_windowWidth, m_windowHeight);
     glClear(GL_COLOR_BUFFER_BIT);
 
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, m_hdrFramebuffer->colorTexture());
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, m_bloomFramebufferA->colorTexture());
 
     m_tonemapProgram->use();
     m_tonemapProgram->setUniform("uHDRColor", 0);
+    m_tonemapProgram->setUniform("uBloomColor", 1);
+    m_tonemapProgram->setUniform("uBloomStrength", m_bloomStrength);
     m_fullscreenPass->draw();
 
     glEnable(GL_DEPTH_TEST);
@@ -216,6 +224,14 @@ void Application::handleInput() {
 }
 
 void Application::reloadShaders() {
+    auto bloomExtractProgram = std::make_unique<Program>(
+        std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "fullscreen.vert",
+        std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "post_bloom_extract.frag");
+
+    auto bloomBlurProgram = std::make_unique<Program>(
+        std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "fullscreen.vert",
+        std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "post_bloom_blur.frag");
+
     auto chamberProgram = std::make_unique<Program>(
         std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "chamber.vert",
         std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "chamber.frag");
@@ -228,6 +244,8 @@ void Application::reloadShaders() {
         std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "fullscreen.vert",
         std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "post_tonemap.frag");
 
+    m_bloomExtractProgram = std::move(bloomExtractProgram);
+    m_bloomBlurProgram = std::move(bloomBlurProgram);
     m_chamberProgram = std::move(chamberProgram);
     m_sceneProgram = std::move(sceneProgram);
     m_tonemapProgram = std::move(tonemapProgram);
@@ -244,6 +262,15 @@ void Application::resizeFramebuffer(int width, int height) {
 
     if (m_hdrFramebuffer != nullptr) {
         m_hdrFramebuffer->resize(width, height);
+    }
+
+    const int bloomWidth = width / 2;
+    const int bloomHeight = height / 2;
+    if (m_bloomFramebufferA != nullptr) {
+        m_bloomFramebufferA->resize(bloomWidth, bloomHeight);
+    }
+    if (m_bloomFramebufferB != nullptr) {
+        m_bloomFramebufferB->resize(bloomWidth, bloomHeight);
     }
 
     resizeVolumeDepthCopy(width, height);
@@ -265,6 +292,41 @@ void Application::updateCamera(float deltaSeconds) {
     }
 }
 
+void Application::renderBloom() {
+    m_bloomFramebufferA->bind();
+    glViewport(0, 0, m_bloomFramebufferA->width(), m_bloomFramebufferA->height());
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, m_hdrFramebuffer->colorTexture());
+    m_bloomExtractProgram->use();
+    m_bloomExtractProgram->setUniform("uHDRColor", 0);
+    m_fullscreenPass->draw();
+
+    constexpr int kBlurPasses = 4;
+    bool horizontal = true;
+    bool firstPass = true;
+    for (int i = 0; i < kBlurPasses; ++i) {
+        Framebuffer* target = horizontal ? m_bloomFramebufferB.get() : m_bloomFramebufferA.get();
+        Framebuffer* source = firstPass ? m_bloomFramebufferA.get() : (horizontal ? m_bloomFramebufferA.get() : m_bloomFramebufferB.get());
+
+        target->bind();
+        glViewport(0, 0, target->width(), target->height());
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, source->colorTexture());
+        m_bloomBlurProgram->use();
+        m_bloomBlurProgram->setUniform("uSource", 0);
+        m_bloomBlurProgram->setUniform("uTexelSize", 1.0f / static_cast<float>(target->width()), 1.0f / static_cast<float>(target->height()));
+        m_bloomBlurProgram->setUniform("uHorizontal", horizontal ? 1 : 0);
+        m_fullscreenPass->draw();
+
+        horizontal = !horizontal;
+        firstPass = false;
+    }
+}
+
 void Application::resizeVolumeDepthCopy(int width, int height) {
     if (m_volumeDepthCopy == 0) {
         glGenTextures(1, &m_volumeDepthCopy);
@@ -282,7 +344,11 @@ void Application::shutdown() noexcept {
     m_tonemapProgram.reset();
     m_sceneProgram.reset();
     m_chamberProgram.reset();
+    m_bloomBlurProgram.reset();
+    m_bloomExtractProgram.reset();
     m_chamberMesh.reset();
+    m_bloomFramebufferB.reset();
+    m_bloomFramebufferA.reset();
     m_hdrFramebuffer.reset();
     m_fullscreenPass.reset();
     m_camera.reset();

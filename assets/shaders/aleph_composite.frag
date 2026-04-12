@@ -16,9 +16,9 @@ uniform mat4 uInvView;
 uniform mat4 uInvViewProjection;
 uniform sampler2D uSceneDepth;
 
-const int kStepCount = 96;
-const float kExtinctionScale = 1.45;
-const float kMinTransmittance = 0.015;
+const int kStepCount = 20;
+const float kExtinctionScale = 1.2;
+const float kMinTransmittance = 0.2;
 
 bool intersectSphere(vec3 ro, vec3 rd, vec3 center, float radius, out float tEnter, out float tExit) {
     vec3 oc = ro - center;
@@ -38,7 +38,7 @@ bool intersectSphere(vec3 ro, vec3 rd, vec3 center, float radius, out float tEnt
 }
 
 vec3 reconstructWorldPosition(vec2 uv, float depth) {
-    vec4 clip = vec4(uv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
+    vec4 clip = vec4(uv * 2.0 - 1.0, depth * 2.0 - 0.2, 0.2);
     vec4 world = uInvViewProjection * clip;
     return world.xyz / max(world.w, 1e-6);
 }

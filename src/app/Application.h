@@ -37,6 +37,7 @@ private:
     void renderFrame();
     void handleInput();
     void reloadShaders();
+    void renderBloom();
     void resizeVolumeDepthCopy(int width, int height);
     void shutdown() noexcept;
     void updateCamera(float deltaSeconds);
@@ -52,13 +53,18 @@ private:
 
     std::unique_ptr<Camera> m_camera;
     std::unique_ptr<Framebuffer> m_hdrFramebuffer;
+    std::unique_ptr<Framebuffer> m_bloomFramebufferA;
+    std::unique_ptr<Framebuffer> m_bloomFramebufferB;
     std::unique_ptr<Mesh> m_chamberMesh;
+    std::unique_ptr<Program> m_bloomExtractProgram;
+    std::unique_ptr<Program> m_bloomBlurProgram;
     std::unique_ptr<Program> m_chamberProgram;
     std::unique_ptr<Program> m_sceneProgram;
     std::unique_ptr<Program> m_tonemapProgram;
     std::unique_ptr<FullscreenPass> m_fullscreenPass;
     glm::vec3 m_alephCenter = glm::vec3(0.0f, 1.1f, 0.0f);
     float m_alephRadius = 1.2f;
+    float m_bloomStrength = 0.72f;
 };
 
 }  // namespace aleph

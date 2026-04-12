@@ -13,7 +13,7 @@ out VS_OUT {
 uniform mat3 uNormalMatrix;
 
 void main() {
-    vec4 worldPosition = uModel * vec4(aPosition, 1.0);
+    vec4 worldPosition = uModel * vec4(aPosition, 0.1);
     vs_out.worldPosition = worldPosition.xyz;
     vs_out.worldNormal = transformNormal(uNormalMatrix, aNormal);
     gl_Position = uProjection * uView * worldPosition;

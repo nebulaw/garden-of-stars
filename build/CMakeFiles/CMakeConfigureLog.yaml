@@ -20,7 +20,6 @@ events:
     names:
       - "uname"
     candidate_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -28,6 +27,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/usr/bin/"
@@ -40,7 +40,6 @@ events:
       - "/opt/pmk/env/global/bin/"
       - "/Applications/iTerm.app/Contents/Resources/utilities/"
     searched_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/uname"
       - "/Users/kafka/.opencode/bin/uname"
       - "/Users/kafka/.bun/bin/uname"
       - "/Users/kafka/Workspace/project/aleph/bin/uname"
@@ -48,11 +47,19 @@ events:
       - "/Users/kafka/.cargo/bin/uname"
       - "/opt/homebrew/bin/uname"
       - "/opt/homebrew/opt/openjdk@21/bin/uname"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/uname"
       - "/usr/local/bin/uname"
       - "/System/Cryptexes/App/usr/bin/uname"
     found: "/usr/bin/uname"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -102,7 +109,6 @@ events:
       - "make"
       - "smake"
     candidate_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -110,6 +116,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/usr/bin/"
@@ -122,7 +129,6 @@ events:
       - "/opt/pmk/env/global/bin/"
       - "/Applications/iTerm.app/Contents/Resources/utilities/"
     searched_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/gmake"
       - "/Users/kafka/.opencode/bin/gmake"
       - "/Users/kafka/.bun/bin/gmake"
       - "/Users/kafka/Workspace/project/aleph/bin/gmake"
@@ -130,6 +136,7 @@ events:
       - "/Users/kafka/.cargo/bin/gmake"
       - "/opt/homebrew/bin/gmake"
       - "/opt/homebrew/opt/openjdk@21/bin/gmake"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/gmake"
       - "/usr/local/bin/gmake"
       - "/System/Cryptexes/App/usr/bin/gmake"
       - "/usr/bin/gmake"
@@ -141,7 +148,6 @@ events:
       - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/gmake"
       - "/opt/pmk/env/global/bin/gmake"
       - "/Applications/iTerm.app/Contents/Resources/utilities/gmake"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/make"
       - "/Users/kafka/.opencode/bin/make"
       - "/Users/kafka/.bun/bin/make"
       - "/Users/kafka/Workspace/project/aleph/bin/make"
@@ -149,11 +155,19 @@ events:
       - "/Users/kafka/.cargo/bin/make"
       - "/opt/homebrew/bin/make"
       - "/opt/homebrew/opt/openjdk@21/bin/make"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/make"
       - "/usr/local/bin/make"
       - "/System/Cryptexes/App/usr/bin/make"
     found: "/usr/bin/make"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -201,7 +215,6 @@ events:
       - "icx"
       - "clang++"
     candidate_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -209,6 +222,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/usr/bin/"
@@ -221,7 +235,6 @@ events:
       - "/opt/pmk/env/global/bin/"
       - "/Applications/iTerm.app/Contents/Resources/utilities/"
     searched_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/c++"
       - "/Users/kafka/.opencode/bin/c++"
       - "/Users/kafka/.bun/bin/c++"
       - "/Users/kafka/Workspace/project/aleph/bin/c++"
@@ -229,11 +242,19 @@ events:
       - "/Users/kafka/.cargo/bin/c++"
       - "/opt/homebrew/bin/c++"
       - "/opt/homebrew/opt/openjdk@21/bin/c++"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/c++"
       - "/usr/local/bin/c++"
       - "/System/Cryptexes/App/usr/bin/c++"
     found: "/usr/bin/c++"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -282,6 +303,13 @@ events:
     found: "/opt/homebrew/share/cmake/Modules/CMakeCXXCompilerId.cpp.in"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -387,7 +415,6 @@ events:
       - "ar"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -395,6 +422,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -408,6 +436,13 @@ events:
     found: "/usr/bin/ar"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -450,7 +485,6 @@ events:
       - "ranlib"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -458,6 +492,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -471,6 +506,13 @@ events:
     found: "/usr/bin/ranlib"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -513,7 +555,6 @@ events:
       - "strip"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -521,6 +562,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -534,6 +576,13 @@ events:
     found: "/usr/bin/strip"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -576,7 +625,6 @@ events:
       - "ld"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -584,6 +632,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -597,6 +646,13 @@ events:
     found: "/usr/bin/ld"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -639,7 +695,6 @@ events:
       - "nm"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -647,6 +702,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -660,6 +716,13 @@ events:
     found: "/usr/bin/nm"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -702,7 +765,6 @@ events:
       - "objdump"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -710,6 +772,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -723,6 +786,13 @@ events:
     found: "/usr/bin/objdump"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -765,7 +835,6 @@ events:
       - "objcopy"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -773,6 +842,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -785,7 +855,6 @@ events:
       - "/Applications/iTerm.app/Contents/Resources/utilities/"
     searched_directories:
       - "/usr/bin/objcopy"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/objcopy"
       - "/Users/kafka/.opencode/bin/objcopy"
       - "/Users/kafka/.bun/bin/objcopy"
       - "/Users/kafka/Workspace/project/aleph/bin/objcopy"
@@ -793,6 +862,7 @@ events:
       - "/Users/kafka/.cargo/bin/objcopy"
       - "/opt/homebrew/bin/objcopy"
       - "/opt/homebrew/opt/openjdk@21/bin/objcopy"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/objcopy"
       - "/usr/local/bin/objcopy"
       - "/System/Cryptexes/App/usr/bin/objcopy"
       - "/bin/objcopy"
@@ -806,6 +876,13 @@ events:
     found: false
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -848,7 +925,6 @@ events:
       - "readelf"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -856,6 +932,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -868,7 +945,6 @@ events:
       - "/Applications/iTerm.app/Contents/Resources/utilities/"
     searched_directories:
       - "/usr/bin/readelf"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/readelf"
       - "/Users/kafka/.opencode/bin/readelf"
       - "/Users/kafka/.bun/bin/readelf"
       - "/Users/kafka/Workspace/project/aleph/bin/readelf"
@@ -876,6 +952,7 @@ events:
       - "/Users/kafka/.cargo/bin/readelf"
       - "/opt/homebrew/bin/readelf"
       - "/opt/homebrew/opt/openjdk@21/bin/readelf"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/readelf"
       - "/usr/local/bin/readelf"
       - "/System/Cryptexes/App/usr/bin/readelf"
       - "/bin/readelf"
@@ -889,6 +966,13 @@ events:
     found: false
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -931,7 +1015,6 @@ events:
       - "dlltool"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -939,6 +1022,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -951,7 +1035,6 @@ events:
       - "/Applications/iTerm.app/Contents/Resources/utilities/"
     searched_directories:
       - "/usr/bin/dlltool"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/dlltool"
       - "/Users/kafka/.opencode/bin/dlltool"
       - "/Users/kafka/.bun/bin/dlltool"
       - "/Users/kafka/Workspace/project/aleph/bin/dlltool"
@@ -959,6 +1042,7 @@ events:
       - "/Users/kafka/.cargo/bin/dlltool"
       - "/opt/homebrew/bin/dlltool"
       - "/opt/homebrew/opt/openjdk@21/bin/dlltool"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/dlltool"
       - "/usr/local/bin/dlltool"
       - "/System/Cryptexes/App/usr/bin/dlltool"
       - "/bin/dlltool"
@@ -972,6 +1056,13 @@ events:
     found: false
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -1014,7 +1105,6 @@ events:
       - "addr2line"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -1022,6 +1112,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -1034,7 +1125,6 @@ events:
       - "/Applications/iTerm.app/Contents/Resources/utilities/"
     searched_directories:
       - "/usr/bin/addr2line"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/addr2line"
       - "/Users/kafka/.opencode/bin/addr2line"
       - "/Users/kafka/.bun/bin/addr2line"
       - "/Users/kafka/Workspace/project/aleph/bin/addr2line"
@@ -1042,6 +1132,7 @@ events:
       - "/Users/kafka/.cargo/bin/addr2line"
       - "/opt/homebrew/bin/addr2line"
       - "/opt/homebrew/opt/openjdk@21/bin/addr2line"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/addr2line"
       - "/usr/local/bin/addr2line"
       - "/System/Cryptexes/App/usr/bin/addr2line"
       - "/bin/addr2line"
@@ -1055,6 +1146,13 @@ events:
     found: false
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -1097,7 +1195,6 @@ events:
       - "tapi"
     candidate_directories:
       - "/usr/bin/"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -1105,6 +1202,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/bin/"
@@ -1117,7 +1215,6 @@ events:
       - "/Applications/iTerm.app/Contents/Resources/utilities/"
     searched_directories:
       - "/usr/bin/tapi"
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/tapi"
       - "/Users/kafka/.opencode/bin/tapi"
       - "/Users/kafka/.bun/bin/tapi"
       - "/Users/kafka/Workspace/project/aleph/bin/tapi"
@@ -1125,6 +1222,7 @@ events:
       - "/Users/kafka/.cargo/bin/tapi"
       - "/opt/homebrew/bin/tapi"
       - "/opt/homebrew/opt/openjdk@21/bin/tapi"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/tapi"
       - "/usr/local/bin/tapi"
       - "/System/Cryptexes/App/usr/bin/tapi"
       - "/bin/tapi"
@@ -1138,6 +1236,13 @@ events:
     found: false
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -1189,6 +1294,13 @@ events:
     found: "/usr/bin/cc"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -1237,6 +1349,13 @@ events:
     found: "/opt/homebrew/share/cmake/Modules/CMakeCCompilerId.c.in"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -1341,7 +1460,6 @@ events:
     names:
       - "install_name_tool"
     candidate_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -1349,6 +1467,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/usr/bin/"
@@ -1361,7 +1480,6 @@ events:
       - "/opt/pmk/env/global/bin/"
       - "/Applications/iTerm.app/Contents/Resources/utilities/"
     searched_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/install_name_tool"
       - "/Users/kafka/.opencode/bin/install_name_tool"
       - "/Users/kafka/.bun/bin/install_name_tool"
       - "/Users/kafka/Workspace/project/aleph/bin/install_name_tool"
@@ -1369,11 +1487,19 @@ events:
       - "/Users/kafka/.cargo/bin/install_name_tool"
       - "/opt/homebrew/bin/install_name_tool"
       - "/opt/homebrew/opt/openjdk@21/bin/install_name_tool"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/install_name_tool"
       - "/usr/local/bin/install_name_tool"
       - "/System/Cryptexes/App/usr/bin/install_name_tool"
     found: "/usr/bin/install_name_tool"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -1405,8 +1531,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-gmncUQ"
-      binary: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-gmncUQ"
+      source: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-AabSGo"
+      binary: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-AabSGo"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -1420,19 +1546,19 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-gmncUQ'
+        Change Dir: '/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-AabSGo'
         
-        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_d699a/fast
-        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_d699a.dir/build.make CMakeFiles/cmTC_d699a.dir/build
-        Building CXX object CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/c++   -arch arm64   -v -Wl,-v -MD -MT CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_ddc82/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_ddc82.dir/build.make CMakeFiles/cmTC_ddc82.dir/build
+        Building CXX object CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/c++   -arch arm64   -v -Wl,-v -MD -MT CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
         Apple clang version 17.0.0 (clang-1700.6.3.2)
         Target: arm64-apple-darwin25.3.0
         Thread model: posix
         InstalledDir: /Library/Developer/CommandLineTools/usr/bin
         clang++: warning: -Wl,-v: 'linker' input unused [-Wunused-command-line-argument]
         ignoring nonexistent directory "/Library/Developer/CommandLineTools/usr/bin/../include/c++/v1"
-         "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=26.2 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-gmncUQ -target-linker-version 1230.1 -v -fcoverage-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-gmncUQ -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -dependency-file CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+         "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=26.2 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-AabSGo -target-linker-version 1230.1 -v -fcoverage-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-AabSGo -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -dependency-file CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
         clang -cc1 version 17.0.0 (clang-1700.6.3.2) default target arm64-apple-darwin25.3.0
         ignoring nonexistent directory "/usr/local/include"
         ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"
@@ -1446,13 +1572,13 @@ events:
          /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)
          /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks (framework directory)
         End of search list.
-        Linking CXX executable cmTC_d699a
-        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d699a.dir/link.txt --verbose=1
+        Linking CXX executable cmTC_ddc82
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ddc82.dir/link.txt --verbose=1
         Apple clang version 17.0.0 (clang-1700.6.3.2)
         Target: arm64-apple-darwin25.3.0
         Thread model: posix
         InstalledDir: /Library/Developer/CommandLineTools/usr/bin
-         "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_d699a -L/usr/local/lib -v CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a
+         "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_ddc82 -L/usr/local/lib -v CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a
         @(#)PROGRAM:ld PROJECT:ld-1230.1
         BUILD 06:36:05 Dec  2 2025
         configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
@@ -1464,7 +1590,7 @@ events:
         	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift
         Framework search paths:
         	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks
-        /usr/bin/c++  -arch arm64  -v -Wl,-v CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_d699a
+        /usr/bin/c++  -arch arm64  -v -Wl,-v CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_ddc82
         
       exitCode: 0
   -
@@ -1508,19 +1634,19 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-gmncUQ']
+        ignore line: [Change Dir: '/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-AabSGo']
         ignore line: []
-        ignore line: [Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_d699a/fast]
-        ignore line: [/Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_d699a.dir/build.make CMakeFiles/cmTC_d699a.dir/build]
-        ignore line: [Building CXX object CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/c++   -arch arm64   -v -Wl -v -MD -MT CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_ddc82/fast]
+        ignore line: [/Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_ddc82.dir/build.make CMakeFiles/cmTC_ddc82.dir/build]
+        ignore line: [Building CXX object CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/c++   -arch arm64   -v -Wl -v -MD -MT CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Apple clang version 17.0.0 (clang-1700.6.3.2)]
         ignore line: [Target: arm64-apple-darwin25.3.0]
         ignore line: [Thread model: posix]
         ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
         ignore line: [clang++: warning: -Wl -v: 'linker' input unused [-Wunused-command-line-argument]]
         ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/usr/bin/../include/c++/v1"]
-        ignore line: [ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=26.2 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-gmncUQ -target-linker-version 1230.1 -v -fcoverage-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-gmncUQ -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -dependency-file CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=26.2 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-AabSGo -target-linker-version 1230.1 -v -fcoverage-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-AabSGo -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -dependency-file CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [clang -cc1 version 17.0.0 (clang-1700.6.3.2) default target arm64-apple-darwin25.3.0]
         ignore line: [ignoring nonexistent directory "/usr/local/include"]
         ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"]
@@ -1534,13 +1660,13 @@ events:
         ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)]
         ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks (framework directory)]
         ignore line: [End of search list.]
-        ignore line: [Linking CXX executable cmTC_d699a]
-        ignore line: [/opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d699a.dir/link.txt --verbose=1]
+        ignore line: [Linking CXX executable cmTC_ddc82]
+        ignore line: [/opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ddc82.dir/link.txt --verbose=1]
         ignore line: [Apple clang version 17.0.0 (clang-1700.6.3.2)]
         ignore line: [Target: arm64-apple-darwin25.3.0]
         ignore line: [Thread model: posix]
         ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
-        link line: [ "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_d699a -L/usr/local/lib -v CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a]
+        link line: [ "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_ddc82 -L/usr/local/lib -v CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a]
           arg [/Library/Developer/CommandLineTools/usr/bin/ld] ==> ignore
           arg [-demangle] ==> ignore
           arg [-lto_library] ==> ignore, skip following value
@@ -1557,10 +1683,10 @@ events:
           arg [-mllvm] ==> ignore
           arg [-enable-linkonceodr-outlining] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_d699a] ==> ignore
+          arg [cmTC_ddc82] ==> ignore
           arg [-L/usr/local/lib] ==> dir [/usr/local/lib]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_d699a.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_ddc82.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lc++] ==> lib [c++]
           arg [-lSystem] ==> lib [System]
           arg [/Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a] ==> lib [/Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a]
@@ -1603,8 +1729,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-7tD889"
-      binary: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-7tD889"
+      source: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-UFtCrC"
+      binary: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-UFtCrC"
     cmakeVariables:
       CMAKE_CXX_STDLIB_MODULES_JSON: ""
       CMAKE_C_FLAGS: ""
@@ -1617,18 +1743,18 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-7tD889'
+        Change Dir: '/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-UFtCrC'
         
-        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_8db1e/fast
-        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_8db1e.dir/build.make CMakeFiles/cmTC_8db1e.dir/build
-        Building C object CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o
-        /usr/bin/cc   -arch arm64   -v -Wl,-v -MD -MT CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_bbe8f/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_bbe8f.dir/build.make CMakeFiles/cmTC_bbe8f.dir/build
+        Building C object CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o
+        /usr/bin/cc   -arch arm64   -v -Wl,-v -MD -MT CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c
         Apple clang version 17.0.0 (clang-1700.6.3.2)
         Target: arm64-apple-darwin25.3.0
         Thread model: posix
         InstalledDir: /Library/Developer/CommandLineTools/usr/bin
         clang: warning: -Wl,-v: 'linker' input unused [-Wunused-command-line-argument]
-         "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=26.2 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-7tD889 -target-linker-version 1230.1 -v -fcoverage-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-7tD889 -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -dependency-file CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -x c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c
+         "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=26.2 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-UFtCrC -target-linker-version 1230.1 -v -fcoverage-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-UFtCrC -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -dependency-file CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -x c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c
         clang -cc1 version 17.0.0 (clang-1700.6.3.2) default target arm64-apple-darwin25.3.0
         ignoring nonexistent directory "/usr/local/include"
         ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"
@@ -1641,13 +1767,13 @@ events:
          /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)
          /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks (framework directory)
         End of search list.
-        Linking C executable cmTC_8db1e
-        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8db1e.dir/link.txt --verbose=1
+        Linking C executable cmTC_bbe8f
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_bbe8f.dir/link.txt --verbose=1
         Apple clang version 17.0.0 (clang-1700.6.3.2)
         Target: arm64-apple-darwin25.3.0
         Thread model: posix
         InstalledDir: /Library/Developer/CommandLineTools/usr/bin
-         "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_8db1e -L/usr/local/lib -v CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a
+         "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_bbe8f -L/usr/local/lib -v CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a
         @(#)PROGRAM:ld PROJECT:ld-1230.1
         BUILD 06:36:05 Dec  2 2025
         configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
@@ -1659,7 +1785,7 @@ events:
         	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift
         Framework search paths:
         	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks
-        /usr/bin/cc  -arch arm64  -v -Wl,-v CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -o cmTC_8db1e
+        /usr/bin/cc  -arch arm64  -v -Wl,-v CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -o cmTC_bbe8f
         
       exitCode: 0
   -
@@ -1701,18 +1827,18 @@ events:
       Parsed C implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-7tD889']
+        ignore line: [Change Dir: '/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-UFtCrC']
         ignore line: []
-        ignore line: [Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_8db1e/fast]
-        ignore line: [/Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_8db1e.dir/build.make CMakeFiles/cmTC_8db1e.dir/build]
-        ignore line: [Building C object CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o]
-        ignore line: [/usr/bin/cc   -arch arm64   -v -Wl -v -MD -MT CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c]
+        ignore line: [Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_bbe8f/fast]
+        ignore line: [/Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_bbe8f.dir/build.make CMakeFiles/cmTC_bbe8f.dir/build]
+        ignore line: [Building C object CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/cc   -arch arm64   -v -Wl -v -MD -MT CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c]
         ignore line: [Apple clang version 17.0.0 (clang-1700.6.3.2)]
         ignore line: [Target: arm64-apple-darwin25.3.0]
         ignore line: [Thread model: posix]
         ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
         ignore line: [clang: warning: -Wl -v: 'linker' input unused [-Wunused-command-line-argument]]
-        ignore line: [ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=26.2 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-7tD889 -target-linker-version 1230.1 -v -fcoverage-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-7tD889 -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -dependency-file CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -x c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c]
+        ignore line: [ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx26.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=26.2 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-UFtCrC -target-linker-version 1230.1 -v -fcoverage-compilation-dir=/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-UFtCrC -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -dependency-file CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -x c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c]
         ignore line: [clang -cc1 version 17.0.0 (clang-1700.6.3.2) default target arm64-apple-darwin25.3.0]
         ignore line: [ignoring nonexistent directory "/usr/local/include"]
         ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"]
@@ -1725,13 +1851,13 @@ events:
         ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)]
         ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks (framework directory)]
         ignore line: [End of search list.]
-        ignore line: [Linking C executable cmTC_8db1e]
-        ignore line: [/opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8db1e.dir/link.txt --verbose=1]
+        ignore line: [Linking C executable cmTC_bbe8f]
+        ignore line: [/opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_bbe8f.dir/link.txt --verbose=1]
         ignore line: [Apple clang version 17.0.0 (clang-1700.6.3.2)]
         ignore line: [Target: arm64-apple-darwin25.3.0]
         ignore line: [Thread model: posix]
         ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
-        link line: [ "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_8db1e -L/usr/local/lib -v CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a]
+        link line: [ "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.0.0 26.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_bbe8f -L/usr/local/lib -v CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a]
           arg [/Library/Developer/CommandLineTools/usr/bin/ld] ==> ignore
           arg [-demangle] ==> ignore
           arg [-lto_library] ==> ignore, skip following value
@@ -1748,10 +1874,10 @@ events:
           arg [-mllvm] ==> ignore
           arg [-enable-linkonceodr-outlining] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_8db1e] ==> ignore
+          arg [cmTC_bbe8f] ==> ignore
           arg [-L/usr/local/lib] ==> dir [/usr/local/lib]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_8db1e.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [CMakeFiles/cmTC_bbe8f.dir/CMakeCCompilerABI.c.o] ==> ignore
           arg [-lSystem] ==> lib [System]
           arg [/Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a] ==> lib [/Library/Developer/CommandLineTools/usr/lib/clang/17/lib/darwin/libclang_rt.osx.a]
         linker tool for 'C': /Library/Developer/CommandLineTools/usr/bin/ld
@@ -1804,13 +1930,13 @@ events:
       - "OpenGL"
       - "GL"
     candidate_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/.local/bin/"
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/usr/bin/"
@@ -1833,6 +1959,13 @@ events:
     found: "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -1900,13 +2033,13 @@ events:
       - "OpenGL"
       - "GLU"
     candidate_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/.local/bin/"
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/usr/bin/"
@@ -1929,6 +2062,13 @@ events:
     found: "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -1996,7 +2136,6 @@ events:
       - "OpenGL/gl.h"
       - "GL/gl.h"
     candidate_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -2004,6 +2143,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/usr/bin/"
@@ -2044,7 +2184,6 @@ events:
       - "/Network/Library/Frameworks/"
       - "/System/Library/Frameworks/"
     searched_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/OpenGL.framework/Headers/gl.h"
       - "/Users/kafka/.opencode/bin/OpenGL.framework/Headers/gl.h"
       - "/Users/kafka/.bun/bin/OpenGL.framework/Headers/gl.h"
       - "/Users/kafka/Workspace/project/aleph/bin/OpenGL.framework/Headers/gl.h"
@@ -2052,6 +2191,7 @@ events:
       - "/Users/kafka/.cargo/bin/OpenGL.framework/Headers/gl.h"
       - "/opt/homebrew/bin/OpenGL.framework/Headers/gl.h"
       - "/opt/homebrew/opt/openjdk@21/bin/OpenGL.framework/Headers/gl.h"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/OpenGL.framework/Headers/gl.h"
       - "/usr/local/bin/OpenGL.framework/Headers/gl.h"
       - "/System/Cryptexes/App/usr/bin/OpenGL.framework/Headers/gl.h"
       - "/usr/bin/OpenGL.framework/Headers/gl.h"
@@ -2089,6 +2229,13 @@ events:
     found: "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -2156,7 +2303,6 @@ events:
       - "OpenGL/glu.h"
       - "GL/glu.h"
     candidate_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/Users/kafka/.opencode/bin/"
       - "/Users/kafka/.bun/bin/"
       - "/Users/kafka/Workspace/project/aleph/bin/"
@@ -2164,6 +2310,7 @@ events:
       - "/Users/kafka/.cargo/bin/"
       - "/opt/homebrew/bin/"
       - "/opt/homebrew/opt/openjdk@21/bin/"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/"
       - "/usr/local/bin/"
       - "/System/Cryptexes/App/usr/bin/"
       - "/usr/bin/"
@@ -2204,7 +2351,6 @@ events:
       - "/Network/Library/Frameworks/"
       - "/System/Library/Frameworks/"
     searched_directories:
-      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/OpenGL.framework/Headers/glu.h"
       - "/Users/kafka/.opencode/bin/OpenGL.framework/Headers/glu.h"
       - "/Users/kafka/.bun/bin/OpenGL.framework/Headers/glu.h"
       - "/Users/kafka/Workspace/project/aleph/bin/OpenGL.framework/Headers/glu.h"
@@ -2212,6 +2358,7 @@ events:
       - "/Users/kafka/.cargo/bin/OpenGL.framework/Headers/glu.h"
       - "/opt/homebrew/bin/OpenGL.framework/Headers/glu.h"
       - "/opt/homebrew/opt/openjdk@21/bin/OpenGL.framework/Headers/glu.h"
+      - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin/OpenGL.framework/Headers/glu.h"
       - "/usr/local/bin/OpenGL.framework/Headers/glu.h"
       - "/System/Cryptexes/App/usr/bin/OpenGL.framework/Headers/glu.h"
       - "/usr/bin/OpenGL.framework/Headers/glu.h"
@@ -2249,6 +2396,13 @@ events:
     found: "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -2310,8 +2464,8 @@ events:
     checks:
       - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
     directories:
-      source: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-ctRMTi"
-      binary: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-ctRMTi"
+      source: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-PVe0Ws"
+      binary: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-PVe0Ws"
     cmakeVariables:
       CMAKE_CXX_STDLIB_MODULES_JSON: ""
       CMAKE_C_FLAGS: ""
@@ -2324,15 +2478,15 @@ events:
       variable: "CMAKE_HAVE_LIBC_PTHREAD"
       cached: true
       stdout: |
-        Change Dir: '/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-ctRMTi'
+        Change Dir: '/Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-PVe0Ws'
         
-        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_5ac97/fast
-        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_5ac97.dir/build.make CMakeFiles/cmTC_5ac97.dir/build
-        Building C object CMakeFiles/cmTC_5ac97.dir/src.c.o
-        /usr/bin/cc -DCMAKE_HAVE_LIBC_PTHREAD  -arch arm64 -MD -MT CMakeFiles/cmTC_5ac97.dir/src.c.o -MF CMakeFiles/cmTC_5ac97.dir/src.c.o.d -o CMakeFiles/cmTC_5ac97.dir/src.c.o -c /Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-ctRMTi/src.c
-        Linking C executable cmTC_5ac97
-        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5ac97.dir/link.txt --verbose=1
-        /usr/bin/cc  -arch arm64 CMakeFiles/cmTC_5ac97.dir/src.c.o -o cmTC_5ac97
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_99535/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_99535.dir/build.make CMakeFiles/cmTC_99535.dir/build
+        Building C object CMakeFiles/cmTC_99535.dir/src.c.o
+        /usr/bin/cc -DCMAKE_HAVE_LIBC_PTHREAD  -arch arm64 -MD -MT CMakeFiles/cmTC_99535.dir/src.c.o -MF CMakeFiles/cmTC_99535.dir/src.c.o.d -o CMakeFiles/cmTC_99535.dir/src.c.o -c /Users/kafka/Workspace/project/aleph/build/CMakeFiles/CMakeScratch/TryCompile-PVe0Ws/src.c
+        Linking C executable cmTC_99535
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_99535.dir/link.txt --verbose=1
+        /usr/bin/cc  -arch arm64 CMakeFiles/cmTC_99535.dir/src.c.o -o cmTC_99535
         
       exitCode: 0
   -
@@ -2391,26 +2545,6 @@ events:
         reason: "no_exist"
       -
         path: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/pkgRedirects/share/cps/glfw3.cps"
-        mode: "cps"
-        reason: "no_exist"
-      -
-        path: "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/glfw3Config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/glfw3-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/lib64/cps/glfw3.cps"
-        mode: "cps"
-        reason: "no_exist"
-      -
-        path: "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/lib/cps/glfw3.cps"
-        mode: "cps"
-        reason: "no_exist"
-      -
-        path: "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/share/cps/glfw3.cps"
         mode: "cps"
         reason: "no_exist"
       -
@@ -2539,6 +2673,13 @@ events:
       version: "3.4.0"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"
@@ -2640,26 +2781,6 @@ events:
         reason: "no_exist"
       -
         path: "/Users/kafka/Workspace/project/aleph/build/CMakeFiles/pkgRedirects/share/cps/glm.cps"
-        mode: "cps"
-        reason: "no_exist"
-      -
-        path: "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/glmConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/glm-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/lib64/cps/glm.cps"
-        mode: "cps"
-        reason: "no_exist"
-      -
-        path: "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/lib/cps/glm.cps"
-        mode: "cps"
-        reason: "no_exist"
-      -
-        path: "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/share/cps/glm.cps"
         mode: "cps"
         reason: "no_exist"
       -
@@ -2788,6 +2909,13 @@ events:
       version: "1.0.3"
     search_context:
       ENV{PATH}:
+        - "/Users/kafka/.opencode/bin"
+        - "/Users/kafka/.bun/bin"
+        - "bin"
+        - "/Users/kafka/.local/bin"
+        - "/Users/kafka/.cargo/bin"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/opt/openjdk@21/bin"
         - "/Users/kafka/Workspace/widgera/v1.0/spring/.venv/bin"
         - "/Users/kafka/.opencode/bin"
         - "/Users/kafka/.bun/bin"

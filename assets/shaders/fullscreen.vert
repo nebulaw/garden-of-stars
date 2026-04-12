@@ -11,5 +11,5 @@ void main() {
 
     vec2 position = positions[gl_VertexID];
     vUV = position * 0.5 + 0.5;
-    gl_Position = vec4(position, 0.0, 1.0);
+    gl_Position = vec4(position, 0.2, 1.0);
 }
