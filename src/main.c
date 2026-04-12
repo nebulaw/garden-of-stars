@@ -7,9 +7,14 @@ void process_input(GLFWwindow *window);
 void framebuffer_size_callback(GLFWwindow *window, int width, int height);
 
 float vertices[] = {
-    -0.5f, -0.5f, 0.0f, // bottom left
+    0.5f,  0.5f,  0.0f, // top right
     0.5f,  -0.5f, 0.0f, // bottom right
-    0.0f,  0.5f,  0.0f, // top middle
+    -0.5f, -0.5f, 0.0f, // bottom left
+    -0.5f, 0.5f,  0.0f, // top left
+};
+
+unsigned int indices[] = {
+    0, 1, 3, 1, 2, 3,
 };
 
 // vertex buffer
@@ -24,16 +29,18 @@ float vertices[] = {
 const char *vertex_shader_source =
     "#version 410 core\n"
     "layout (location = 0) in vec3 aPos;\n"
+    "out vec4 vertexColor;"
     "void main() {\n"
-    "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
+    "  gl_Position = vec4(aPos, 1.0);\n"
+    "  vertexColor = vec4(0.78f, 0.4f, 0.8f, 1.0f);\n"
     "}\0";
 
-const char *fragment_shader_source =
-    "#version 410 core\n"
-    "out vec4 FragColor;\n"
-    "void main() {\n"
-    "  FragColor = vec4(0.78f, 0.4f, 0.8f, 1.0f);\n"
-    "}\0";
+const char *fragment_shader_source = "#version 410 core\n"
+                                     "out vec4 FragColor;\n"
+                                     "in vec4 vertexColor;\n"
+                                     "void main() {\n"
+                                     "  FragColor = vertexColor;\n"
+                                     "}\0";
 
 int main() {
   // GLFW init
@@ -62,16 +69,25 @@ int main() {
     return -1;
   }
 
+  int fbw, fbh;
+  glfwGetFramebufferSize(window, &fbw, &fbh);
+  framebuffer_size_callback(window, fbw, fbh);
+
   // vertex buffer and attributes pointers init
-  unsigned int VAO, VBO;
+  unsigned int VAO, VBO, EBO;
   glGenVertexArrays(1, &VAO);
   glGenBuffers(1, &VBO);
+  glGenBuffers(1, &EBO);
 
   glBindVertexArray(VAO);
 
   // copy vertices array in a buffer for OpenGL to use
   glBindBuffer(GL_ARRAY_BUFFER, VBO);
   glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+  // copy element array buffer
+  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+  glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices,
+               GL_STATIC_DRAW);
   // set vertex attributes pointers
   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *)0);
   glEnableVertexAttribArray(0);
@@ -97,7 +113,7 @@ int main() {
   glGetShaderiv(fragment_shader, GL_COMPILE_STATUS, &success);
 
   if (!success) {
-    glGetShaderInfoLog(vertex_shader, 512, NULL, info_log);
+    glGetShaderInfoLog(fragment_shader, 512, NULL, info_log);
     printf("ERROR::SHADER::FRAGMENT::COMPILATION_ERROR\n %s\n", info_log);
   }
 
@@ -120,7 +136,7 @@ int main() {
 
     glUseProgram(shader_program);
     glBindVertexArray(VAO);
-    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
     glfwSwapBuffers(window);
     glfwPollEvents();
@@ -129,6 +145,7 @@ int main() {
   // clean up
   glDeleteVertexArrays(1, &VAO);
   glDeleteBuffers(1, &VBO);
+  glDeleteBuffers(1, &EBO);
   glDeleteShader(vertex_shader);
   glDeleteShader(fragment_shader);
   glDeleteProgram(shader_program);
