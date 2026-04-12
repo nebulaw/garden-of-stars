@@ -44,8 +44,8 @@ private:
     void setDebugModeFromInput();
 
     GLFWwindow* m_window = nullptr;
-    int m_windowWidth = 1280;
-    int m_windowHeight = 720;
+    int m_windowWidth = 400;
+    int m_windowHeight = 400;
     bool m_reloadRequested = false;
     bool m_orbiting = false;
     double m_lastCursorX = 0.0;
