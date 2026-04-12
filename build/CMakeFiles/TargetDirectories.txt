@@ -1,0 +1,3 @@
+/Users/kafka/Workspace/project/aleph/build/CMakeFiles/aleph.dir
+/Users/kafka/Workspace/project/aleph/build/CMakeFiles/edit_cache.dir
+/Users/kafka/Workspace/project/aleph/build/CMakeFiles/rebuild_cache.dir
