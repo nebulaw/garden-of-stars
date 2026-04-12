@@ -1,6 +1,8 @@
 #ifndef ALEPH_VOLUME_ALEPH_GLSL
 #define ALEPH_VOLUME_ALEPH_GLSL
 
+#include "worlds.glsl"
+
 struct VolumeSample {
     vec3 emission;
     float density;
@@ -21,6 +23,7 @@ VolumeSample sampleAlephField(vec3 position, vec3 direction, vec3 center, float 
     vec3 local = position - center;
     float radius = length(local);
     vec3 localDir = radius > 1e-4 ? local / radius : vec3(0.0, 1.0, 0.0);
+    vec4 weights = angularWeights(direction);
 
     float radialCore = exp(-2.8 * radius * radius);
     float shellInterference = softShells(radius, 18.0, 3.2) * exp(-1.25 * radius);
@@ -28,10 +31,19 @@ VolumeSample sampleAlephField(vec3 position, vec3 direction, vec3 center, float 
     float harmonic = 0.5 + 0.5 * sin(5.0 * local.x - 3.5 * local.z + 1.7 * local.y + time * 0.35);
     float spark = step(0.992, hash13(floor(local * 7.5)));
 
+    WorldFragmentSample stellar = stellarWorld(local, radius);
+    WorldFragmentSample oceanic = oceanicWorld(local, radius, time);
+    WorldFragmentSample lattice = latticeWorld(local, radius);
+    WorldFragmentSample corridor = corridorWorld(local, radius);
+
     float density = radialCore * (0.55 + 0.45 * harmonic);
     density += 0.18 * shellInterference;
     density *= directional;
     density += spark * 0.12 * exp(-4.0 * radius);
+    density += stellar.density * weights.x;
+    density += oceanic.density * weights.y;
+    density += lattice.density * weights.z;
+    density += corridor.density * weights.w;
     density = max(density, 0.0);
 
     vec3 cool = vec3(0.20, 0.42, 1.10);
@@ -40,6 +52,14 @@ VolumeSample sampleAlephField(vec3 position, vec3 direction, vec3 center, float 
     vec3 emission = mix(cool, warm, angularMix);
     emission *= 0.28 + 1.25 * radialCore + 0.55 * shellInterference;
     emission += vec3(0.65, 0.82, 1.55) * spark * 0.8;
+    emission += stellar.emission * weights.x;
+    emission += oceanic.emission * weights.y;
+    emission += lattice.emission * weights.z;
+    emission += corridor.emission * weights.w;
+
+    float outerFade = smoothstep(1.4, 0.15, radius);
+    density *= outerFade;
+    emission *= outerFade;
 
     return VolumeSample(emission, density);
 }
