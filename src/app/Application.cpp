@@ -137,8 +137,6 @@ void Application::renderFrame() {
     const glm::mat4 view = m_camera->viewMatrix();
     const glm::mat4 projection = m_camera->projectionMatrix();
     const glm::mat3 normalMatrix = glm::mat3(glm::transpose(glm::inverse(model)));
-    const glm::mat4 invView = glm::inverse(view);
-    const glm::mat4 invProjection = glm::inverse(projection);
     const glm::mat4 invViewProjection = glm::inverse(projection * view);
 
     m_chamberProgram->use();
@@ -163,8 +161,6 @@ void Application::renderFrame() {
     m_sceneProgram->setUniform("uCameraPosition", m_camera->position());
     m_sceneProgram->setUniform("uAlephCenter", m_alephCenter);
     m_sceneProgram->setUniform("uAlephRadius", m_alephRadius);
-    m_sceneProgram->setUniformMat4("uInvView", invView);
-    m_sceneProgram->setUniformMat4("uInvProjection", invProjection);
     m_sceneProgram->setUniformMat4("uInvViewProjection", invViewProjection);
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, m_volumeDepthCopy);

@@ -11,14 +11,12 @@ uniform float uTime;
 uniform vec3 uCameraPosition;
 uniform vec3 uAlephCenter;
 uniform float uAlephRadius;
-uniform mat4 uInvProjection;
-uniform mat4 uInvView;
 uniform mat4 uInvViewProjection;
 uniform sampler2D uSceneDepth;
 
-const int kStepCount = 20;
-const float kExtinctionScale = 1.2;
-const float kMinTransmittance = 0.2;
+const int kStepCount = 48;
+const float kExtinctionScale = 1.45;
+const float kMinTransmittance = 0.02;
 
 bool intersectSphere(vec3 ro, vec3 rd, vec3 center, float radius, out float tEnter, out float tExit) {
     vec3 oc = ro - center;
@@ -32,22 +30,27 @@ bool intersectSphere(vec3 ro, vec3 rd, vec3 center, float radius, out float tEnt
 
     float sqrtDisc = sqrt(disc);
     float invDenom = 0.5 / a;
-    tEnter = (-b - sqrtDisc) * invDenom;
-    tExit = (-b + sqrtDisc) * invDenom;
+    float t0 = (-b - sqrtDisc) * invDenom;
+    float t1 = (-b + sqrtDisc) * invDenom;
+    tEnter = min(t0, t1);
+    tExit = max(t0, t1);
     return tExit > 0.0;
 }
 
 vec3 reconstructWorldPosition(vec2 uv, float depth) {
-    vec4 clip = vec4(uv * 2.0 - 1.0, depth * 2.0 - 0.2, 0.2);
+    vec4 clip = vec4(uv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
     vec4 world = uInvViewProjection * clip;
     return world.xyz / max(world.w, 1e-6);
 }
 
 vec3 worldRayDirection(vec2 fragCoord) {
-    vec2 ndc = (fragCoord / uResolution) * 2.0 - 1.0;
-    vec4 view = uInvProjection * vec4(ndc, -1.0, 1.0);
-    vec4 world = uInvView * vec4(normalize(view.xyz / max(view.w, 1e-6)), 0.0);
-    return normalize(world.xyz);
+    vec2 uv = fragCoord / uResolution;
+    vec2 ndc = uv * 2.0 - 1.0;
+    vec4 nearPoint = uInvViewProjection * vec4(ndc, -1.0, 1.0);
+    vec4 farPoint = uInvViewProjection * vec4(ndc, 1.0, 1.0);
+    nearPoint /= max(nearPoint.w, 1e-6);
+    farPoint /= max(farPoint.w, 1e-6);
+    return normalize(farPoint.xyz - nearPoint.xyz);
 }
 
 void main() {
