@@ -19,6 +19,7 @@ public:
     void resize(int width, int height);
 
     GLuint colorTexture() const noexcept;
+    GLuint depthTexture() const noexcept;
     int width() const noexcept;
     int height() const noexcept;
 
@@ -28,7 +29,7 @@ private:
 
     GLuint m_fbo = 0;
     GLuint m_colorTexture = 0;
-    GLuint m_depthRenderbuffer = 0;
+    GLuint m_depthTexture = 0;
     int m_width = 0;
     int m_height = 0;
 };

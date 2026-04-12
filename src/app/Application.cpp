@@ -135,6 +135,9 @@ void Application::renderFrame() {
     const glm::mat4 view = m_camera->viewMatrix();
     const glm::mat4 projection = m_camera->projectionMatrix();
     const glm::mat3 normalMatrix = glm::mat3(glm::transpose(glm::inverse(model)));
+    const glm::mat4 invView = glm::inverse(view);
+    const glm::mat4 invProjection = glm::inverse(projection);
+    const glm::mat4 invViewProjection = glm::inverse(projection * view);
 
     m_chamberProgram->use();
     m_chamberProgram->setUniformMat4("uModel", model);
@@ -145,13 +148,25 @@ void Application::renderFrame() {
     m_chamberProgram->setUniform("uAlephCenter", m_alephCenter);
     m_chamberMesh->draw();
 
+    glBindTexture(GL_TEXTURE_2D, m_volumeDepthCopy);
+    glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, m_hdrFramebuffer->width(), m_hdrFramebuffer->height());
+
     glDisable(GL_DEPTH_TEST);
     glEnable(GL_BLEND);
-    glBlendFunc(GL_ONE, GL_ONE);
+    glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 
     m_sceneProgram->use();
     m_sceneProgram->setUniform("uResolution", static_cast<float>(m_hdrFramebuffer->width()), static_cast<float>(m_hdrFramebuffer->height()));
     m_sceneProgram->setUniform("uTime", timeSeconds);
+    m_sceneProgram->setUniform("uCameraPosition", m_camera->position());
+    m_sceneProgram->setUniform("uAlephCenter", m_alephCenter);
+    m_sceneProgram->setUniform("uAlephRadius", m_alephRadius);
+    m_sceneProgram->setUniformMat4("uInvView", invView);
+    m_sceneProgram->setUniformMat4("uInvProjection", invProjection);
+    m_sceneProgram->setUniformMat4("uInvViewProjection", invViewProjection);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, m_volumeDepthCopy);
+    m_sceneProgram->setUniform("uSceneDepth", 1);
     m_fullscreenPass->draw();
 
     glDisable(GL_BLEND);
@@ -186,7 +201,7 @@ void Application::handleInput() {
         if (m_orbiting) {
             const float deltaX = static_cast<float>(cursorX - m_lastCursorX);
             const float deltaY = static_cast<float>(cursorY - m_lastCursorY);
-            m_camera->orbit(-deltaX * 0.0065f, -deltaY * 0.0055f);
+            m_camera->orbit(-deltaX * 0.0065f, deltaY * 0.0055f);
         }
         m_orbiting = true;
     } else {
@@ -207,7 +222,7 @@ void Application::reloadShaders() {
 
     auto sceneProgram = std::make_unique<Program>(
         std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "fullscreen.vert",
-        std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "bootstrap.frag");
+        std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "aleph_composite.frag");
 
     auto tonemapProgram = std::make_unique<Program>(
         std::filesystem::path(ALEPH_ASSET_DIR) / "shaders" / "fullscreen.vert",
@@ -231,6 +246,8 @@ void Application::resizeFramebuffer(int width, int height) {
         m_hdrFramebuffer->resize(width, height);
     }
 
+    resizeVolumeDepthCopy(width, height);
+
     if (m_camera != nullptr) {
         m_camera->setViewport(width, height);
     }
@@ -248,6 +265,19 @@ void Application::updateCamera(float deltaSeconds) {
     }
 }
 
+void Application::resizeVolumeDepthCopy(int width, int height) {
+    if (m_volumeDepthCopy == 0) {
+        glGenTextures(1, &m_volumeDepthCopy);
+    }
+
+    glBindTexture(GL_TEXTURE_2D, m_volumeDepthCopy);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, width, height, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+}
+
 void Application::shutdown() noexcept {
     m_tonemapProgram.reset();
     m_sceneProgram.reset();
@@ -256,6 +286,11 @@ void Application::shutdown() noexcept {
     m_hdrFramebuffer.reset();
     m_fullscreenPass.reset();
     m_camera.reset();
+
+    if (m_volumeDepthCopy != 0) {
+        glDeleteTextures(1, &m_volumeDepthCopy);
+        m_volumeDepthCopy = 0;
+    }
 
     if (m_window != nullptr) {
         glfwDestroyWindow(m_window);
