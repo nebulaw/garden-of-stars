@@ -68,6 +68,7 @@ private:
     float m_bloomStrength = 0.72f;
     int m_recursionIterations = 5;
     float m_recursionGain = 0.62f;
+    bool m_cinematicDriftEnabled = true;
     int m_debugMode = 0;
 };
 

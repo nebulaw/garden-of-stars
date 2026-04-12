@@ -8,8 +8,8 @@ uniform sampler2D uHDRColor;
 void main() {
     vec3 color = texture(uHDRColor, vUV).rgb;
     float luminance = dot(color, vec3(0.2126, 0.7152, 0.0722));
-    float threshold = 0.9;
-    float knee = 1.1;
-    float response = smoothstep(threshold, threshold + knee, luminance);
+    float threshold = 1.35;
+    float knee = 0.75;
+    float response = smoothstep(threshold - knee, threshold + knee, luminance);
     fragColor = vec4(color * response, 1.0);
 }

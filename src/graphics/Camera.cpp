@@ -30,6 +30,13 @@ void Camera::setTarget(const glm::vec3& target) {
     m_target = target;
 }
 
+void Camera::setDrift(float yawOffset, float pitchOffset, float distanceOffset, const glm::vec3& targetOffset) {
+    m_driftYaw = yawOffset;
+    m_driftPitch = pitchOffset;
+    m_driftDistance = distanceOffset;
+    m_driftTargetOffset = targetOffset;
+}
+
 void Camera::orbit(float deltaYaw, float deltaPitch) {
     m_targetYaw += deltaYaw;
     m_targetPitch = std::clamp(m_targetPitch + deltaPitch, -1.35f, 0.35f);
@@ -48,12 +55,16 @@ void Camera::update(float deltaSeconds) {
 }
 
 glm::vec3 Camera::position() const {
-    const float cp = std::cos(m_pitch);
+    const float finalYaw = m_yaw + m_driftYaw;
+    const float finalPitch = std::clamp(m_pitch + m_driftPitch, -1.4f, 0.45f);
+    const float finalDistance = std::max(m_distance + m_driftDistance, 2.5f);
+    const glm::vec3 finalTarget = m_target + m_driftTargetOffset;
+    const float cp = std::cos(finalPitch);
     const glm::vec3 offset(
-        m_distance * cp * std::sin(m_yaw),
-        m_distance * std::sin(m_pitch),
-        m_distance * cp * std::cos(m_yaw));
-    return m_target + offset;
+        finalDistance * cp * std::sin(finalYaw),
+        finalDistance * std::sin(finalPitch),
+        finalDistance * cp * std::cos(finalYaw));
+    return finalTarget + offset;
 }
 
 const glm::vec3& Camera::target() const noexcept {
@@ -61,7 +72,7 @@ const glm::vec3& Camera::target() const noexcept {
 }
 
 glm::mat4 Camera::viewMatrix() const {
-    return glm::lookAt(position(), m_target, glm::vec3(0.0f, 1.0f, 0.0f));
+    return glm::lookAt(position(), m_target + m_driftTargetOffset, glm::vec3(0.0f, 1.0f, 0.0f));
 }
 
 glm::mat4 Camera::projectionMatrix() const {

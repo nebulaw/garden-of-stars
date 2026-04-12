@@ -10,6 +10,7 @@ public:
 
     void setViewport(int width, int height);
     void setTarget(const glm::vec3& target);
+    void setDrift(float yawOffset, float pitchOffset, float distanceOffset, const glm::vec3& targetOffset);
     void orbit(float deltaYaw, float deltaPitch);
     void dolly(float delta);
     void update(float deltaSeconds);
@@ -32,6 +33,10 @@ private:
     float m_nearPlane = 0.1f;
     float m_farPlane = 100.0f;
     float m_smoothing = 10.0f;
+    float m_driftYaw = 0.0f;
+    float m_driftPitch = 0.0f;
+    float m_driftDistance = 0.0f;
+    glm::vec3 m_driftTargetOffset = glm::vec3(0.0f);
 };
 
 }  // namespace aleph

@@ -18,12 +18,13 @@ vec3 acesApprox(vec3 x) {
     return saturate((x * (a * x + b)) / (x * (c * x + d) + e));
 }
 
-vec3 vividGrade(vec3 color) {
+vec3 cinematicGrade(vec3 color) {
     float luminance = dot(color, vec3(0.2126, 0.7152, 0.0722));
     vec3 chroma = color - vec3(luminance);
-    color = vec3(luminance) + chroma * 1.28;
-    color.rg *= vec2(1.08, 1.02);
-    color.b *= 1.12;
+    color = vec3(luminance) + chroma * 1.12;
+    color.r *= 1.03;
+    color.g *= 1.01;
+    color.b *= 1.06;
     return max(color, 0.0);
 }
 
@@ -31,12 +32,12 @@ void main() {
     vec3 hdr = texture(uHDRColor, vUV).rgb;
     vec3 bloom = texture(uBloomColor, vUV).rgb * uBloomStrength;
     hdr += bloom;
-    hdr = vividGrade(hdr * 1.18);
+    hdr = cinematicGrade(hdr * 1.08);
     vec3 mapped = acesApprox(hdr);
     float luma = dot(mapped, vec3(0.2126, 0.7152, 0.0722));
-    mapped = mix(vec3(luma), mapped, 1.18);
-    float vignette = smoothstep(1.15, 0.08, length(vUV * 2.0 - 1.0));
-    mapped *= mix(0.9, 1.0, vignette);
+    mapped = mix(vec3(luma), mapped, 1.08);
+    float vignette = smoothstep(1.2, 0.18, length(vUV * 2.0 - 1.0));
+    mapped *= mix(0.86, 1.0, vignette);
     mapped = pow(mapped, vec3(1.0 / 2.2));
     fragColor = vec4(mapped, 1.0);
 }

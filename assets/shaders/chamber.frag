@@ -30,6 +30,12 @@ void main() {
     vec3 ambient = baseStone * 0.21;
     vec3 direct = baseStone * diffuse * falloff * 1.2;
     vec3 sheen = vec3(0.36, 0.42, 0.5) * specular * falloff * 0.22;
+    vec3 color = ambient + coolLift + direct + sheen;
 
-    fragColor = vec4(ambient + coolLift + direct + sheen, 1.0);
+    float cameraDistance = length(uCameraPosition - fs_in.worldPosition);
+    float fogAmount = 1.0 - exp(-0.055 * cameraDistance * cameraDistance);
+    vec3 fogColor = mix(vec3(0.025, 0.028, 0.034), vec3(0.04, 0.05, 0.066), falloff);
+    color = mix(color, fogColor, fogAmount * 0.24);
+
+    fragColor = vec4(color, 1.0);
 }

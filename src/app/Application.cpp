@@ -289,6 +289,17 @@ void Application::onScroll(double yOffset) {
 
 void Application::updateCamera(float deltaSeconds) {
     if (m_camera != nullptr) {
+        if (m_cinematicDriftEnabled && !m_orbiting) {
+            const float t = static_cast<float>(Time::elapsedSeconds());
+            const float yawOffset = 0.045f * std::sin(t * 0.17f) + 0.018f * std::sin(t * 0.53f + 0.8f);
+            const float pitchOffset = 0.024f * std::sin(t * 0.21f + 1.4f);
+            const float distanceOffset = 0.16f * std::sin(t * 0.12f + 0.5f);
+            const glm::vec3 targetOffset(
+                0.08f * std::sin(t * 0.19f),
+                0.05f * std::sin(t * 0.14f + 2.0f),
+                0.06f * std::cos(t * 0.16f + 0.7f));
+            m_camera->setDrift(yawOffset, pitchOffset, distanceOffset, targetOffset);
+        }
         m_camera->update(deltaSeconds);
     }
 }
