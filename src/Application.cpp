@@ -15,12 +15,30 @@
 #include <stdexcept>
 
 float vertices[] = {
-    0.0f,  0.5f,  0.0f, 1.0f, 0.0f, 0.0f, // top middle
-    -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, // bottom left
-    0.5f,  -0.5f, 0.0f, 0.0f, 0.0f, 1.0f, // bottom right
+    // positions          // colors
+    -0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 0.0f, // 0
+    0.5f,  -0.5f, -0.5f, 0.0f, 1.0f, 0.0f, // 1
+    0.5f,  0.5f,  -0.5f, 0.0f, 0.0f, 1.0f, // 2
+    -0.5f, 0.5f,  -0.5f, 1.0f, 1.0f, 0.0f, // 3
+    -0.5f, -0.5f, 0.5f,  1.0f, 0.0f, 1.0f, // 4
+    0.5f,  -0.5f, 0.5f,  0.0f, 1.0f, 1.0f, // 5
+    0.5f,  0.5f,  0.5f,  1.0f, 1.0f, 1.0f, // 6
+    -0.5f, 0.5f,  0.5f,  0.2f, 0.2f, 0.2f  // 7
 };
 
-unsigned int indices[] = {0, 1, 2};
+unsigned int indices[] = {
+    // back face
+    0, 1, 2, 2, 3, 0,
+    // front face
+    4, 5, 6, 6, 7, 4,
+    // left face
+    7, 4, 0, 0, 3, 7,
+    // right face
+    6, 5, 1, 1, 2, 6,
+    // bottom face
+    4, 5, 1, 1, 0, 4,
+    // top face
+    7, 6, 2, 2, 3, 7};
 
 Application::Application() {
   initWindow();
@@ -97,6 +115,8 @@ void Application::initScene() {
                         (void *)(3 * sizeof(float)));
   glEnableVertexAttribArray(1);
 
+  glEnable(GL_DEPTH_TEST);
+
   shader_ = std::make_unique<Shader>(
       std::filesystem::path(GOS_ASSET_DIR) / "shaders" / "tria.vert",
       std::filesystem::path(GOS_ASSET_DIR) / "shaders" / "tria.frag");
@@ -119,9 +139,11 @@ void Application::processInput() {
   reloadWasDown_ = reloadIsDown;
 }
 
+float counter = 0.0;
+
 void Application::renderFrame() {
   glClearColor(0.2f, 0.1f, 0.4f, 1.0f);
-  glClear(GL_COLOR_BUFFER_BIT);
+  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
   const glm::mat4 model = glm::mat4(1.0f);
   const glm::mat4 view = camera_.viewMatrix();
@@ -136,7 +158,7 @@ void Application::renderFrame() {
   // trans = glm::rotate(trans, (float)glfwGetTime(), glm::vec3(0.0f,
   // 0.0f, 1.0f));
   glm::mat4 fModel =
-      glm::rotate(model, glm::radians(0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+      glm::rotate(model, glm::radians(counter++), glm::vec3(0.0f, 1.0f, 0.0f));
   glm::mat4 fView = view; // glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
   glm::mat4 fProj = proj;
 
@@ -146,7 +168,7 @@ void Application::renderFrame() {
   shader_->setMat4("uProjection", fProj);
   shader_->setMat4("uTransform", trans);
   glBindVertexArray(vao_);
-  glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, nullptr);
+  glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_INT, nullptr);
 }
 
 void Application::cleanup() noexcept {
