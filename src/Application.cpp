@@ -65,6 +65,11 @@ void Application::initGL() {
   int framebufferHeight = 0;
   glfwGetFramebufferSize(window_, &framebufferWidth, &framebufferHeight);
   frambufferSizeCallback(window_, framebufferWidth, framebufferHeight);
+
+  camera_.setViewport(framebufferWidth, framebufferHeight);
+  camera_.setPerspective(45.0f, 0.1f, 100.0f);
+  camera_.setPosition(glm::vec3(0.0f, 0.0f, 2.0f));
+  camera_.setTarget(glm::vec3(0.0f, 0.0f, 0.0f));
 }
 
 void Application::initScene() {
@@ -88,10 +93,9 @@ void Application::initScene() {
                         (void *)(3 * sizeof(float)));
   glEnableVertexAttribArray(1);
 
-  shader_ = std::make_unique<Shader>(std::filesystem::path(ALEPH_ASSET_DIR) /
-                                         "shaders" / "triangle_vertex.vert",
-                                     std::filesystem::path(ALEPH_ASSET_DIR) /
-                                         "shaders" / "triangle_fragment.frag");
+  shader_ = std::make_unique<Shader>(
+      std::filesystem::path(GOS_ASSET_DIR) / "shaders" / "tria.vert",
+      std::filesystem::path(GOS_ASSET_DIR) / "shaders" / "tria.frag");
 }
 
 void Application::processInput() {
@@ -115,7 +119,14 @@ void Application::renderFrame() {
   glClearColor(0.2f, 0.1f, 0.4f, 1.0f);
   glClear(GL_COLOR_BUFFER_BIT);
 
+  const glm::mat4 model = glm::mat4(1.0f);
+  const glm::mat4 view = camera_.viewMatrix();
+  const glm::mat4 proj = camera_.projectionMatrix();
+
   shader_->use();
+  shader_->setMat4("uModel", model);
+  shader_->setMat4("uView", view);
+  shader_->setMat4("uProjection", proj);
   glBindVertexArray(vao_);
   glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, nullptr);
 }

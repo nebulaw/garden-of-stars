@@ -5,6 +5,8 @@
 #include <string>
 #include <string_view>
 
+#include <glm/mat4x4.hpp>
+
 class Shader {
 public:
   Shader(const std::filesystem::path &vertexPath,
@@ -25,6 +27,7 @@ public:
   void setBool(std::string_view name, bool value) const;
   void setInt(std::string_view name, int value) const;
   void setFloat(std::string_view name, float value) const;
+  void setMat4(std::string_view name, const glm::mat4 &value) const;
 
 private:
   unsigned int programId_ = 0;

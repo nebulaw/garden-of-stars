@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Camera.h"
+
 #include <memory>
 
 #define GOS_ASSET_PATH "assets"
@@ -36,4 +38,6 @@ private:
   std::unique_ptr<Shader> shader_;
 
   bool reloadWasDown_ = false;
+
+  Camera camera_;
 };
