@@ -1,10 +1,14 @@
 #include "Application.h"
 #include "Shader.h"
 
+#include <cmath>
 #include <cstdio>
 #include <exception>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 #include <filesystem>
 #include <memory>
@@ -46,7 +50,7 @@ void Application::initWindow() {
   glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
   glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 
-  window_ = glfwCreateWindow(400, 280, "Garden of Stars", NULL, NULL);
+  window_ = glfwCreateWindow(400, 320, "Garden of Stars", NULL, NULL);
   if (window_ == NULL) {
     glfwTerminate();
     throw std::runtime_error("Failed to create GLFW window!");
@@ -123,10 +127,24 @@ void Application::renderFrame() {
   const glm::mat4 view = camera_.viewMatrix();
   const glm::mat4 proj = camera_.projectionMatrix();
 
+  float time = static_cast<float>(glfwGetTime());
+  float stime = sin(time);
+  float ctime = cos(time);
+
+  glm::mat4 trans = glm::mat4(1.0f);
+  // trans = glm::translate(trans, glm::vec3(0.5f, -0.5f, 0.0f));
+  // trans = glm::rotate(trans, (float)glfwGetTime(), glm::vec3(0.0f,
+  // 0.0f, 1.0f));
+  glm::mat4 fModel =
+      glm::rotate(model, glm::radians(0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+  glm::mat4 fView = view; // glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
+  glm::mat4 fProj = proj;
+
   shader_->use();
-  shader_->setMat4("uModel", model);
-  shader_->setMat4("uView", view);
-  shader_->setMat4("uProjection", proj);
+  shader_->setMat4("uModel", fModel);
+  shader_->setMat4("uView", fView);
+  shader_->setMat4("uProjection", fProj);
+  shader_->setMat4("uTransform", trans);
   glBindVertexArray(vao_);
   glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, nullptr);
 }

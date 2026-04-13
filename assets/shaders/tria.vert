@@ -8,9 +8,10 @@ out vec3 vertexColor;
 uniform mat4 uModel;
 uniform mat4 uView;
 uniform mat4 uProjection;
+uniform mat4 uTransform;
 
 void main() {
-  gl_Position = uProjection * uView * uModel * vec4(aPos, 1.0);
+  gl_Position = uProjection * uView * uModel * uTransform * vec4(aPos, 1.0);
   vertexColor = aColor;
 }
 
