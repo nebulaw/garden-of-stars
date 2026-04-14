@@ -1,6 +1,8 @@
 #include "Application.h"
 #include "Shader.h"
 
+#include <cstddef>
+#include <random>
 #include <cmath>
 #include <cstdio>
 #include <exception>
@@ -39,6 +41,15 @@ unsigned int indices[] = {
     4, 5, 1, 1, 0, 4,
     // top face
     7, 6, 2, 2, 3, 7};
+
+float COUNTER = 0.0;
+
+glm::vec3 cubePositions[] = {
+    glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f),
+    glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f),
+    glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f),
+    glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f),
+};
 
 Application::Application() {
   initWindow();
@@ -117,6 +128,17 @@ void Application::initScene() {
 
   glEnable(GL_DEPTH_TEST);
 
+  std::random_device rd;
+  std::mt19937 gen(rd());
+
+  std::uniform_real_distribution<float> distX(-5.0f, 5.0f);
+  std::uniform_real_distribution<float> distY(-3.0f, 3.0f);
+  std::uniform_real_distribution<float> distZ(-15.0f, -2.0f);
+
+  for (auto &pos : cubePositions) {
+    pos = glm::vec3(distX(gen), distY(gen), distZ(gen));
+  }
+
   shader_ = std::make_unique<Shader>(
       std::filesystem::path(GOS_ASSET_DIR) / "shaders" / "tria.vert",
       std::filesystem::path(GOS_ASSET_DIR) / "shaders" / "tria.frag");
@@ -139,36 +161,34 @@ void Application::processInput() {
   reloadWasDown_ = reloadIsDown;
 }
 
-float counter = 0.0;
-
 void Application::renderFrame() {
   glClearColor(0.2f, 0.1f, 0.4f, 1.0f);
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-  const glm::mat4 model = glm::mat4(1.0f);
   const glm::mat4 view = camera_.viewMatrix();
   const glm::mat4 proj = camera_.projectionMatrix();
 
-  float time = static_cast<float>(glfwGetTime());
-  float stime = sin(time);
-  float ctime = cos(time);
-
   glm::mat4 trans = glm::mat4(1.0f);
-  // trans = glm::translate(trans, glm::vec3(0.5f, -0.5f, 0.0f));
-  // trans = glm::rotate(trans, (float)glfwGetTime(), glm::vec3(0.0f,
-  // 0.0f, 1.0f));
-  glm::mat4 fModel =
-      glm::rotate(model, glm::radians(counter++), glm::vec3(0.0f, 1.0f, 0.0f));
-  glm::mat4 fView = view; // glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
-  glm::mat4 fProj = proj;
 
   shader_->use();
-  shader_->setMat4("uModel", fModel);
-  shader_->setMat4("uView", fView);
-  shader_->setMat4("uProjection", fProj);
-  shader_->setMat4("uTransform", trans);
+  shader_->setMat4("uView", view);
+  shader_->setMat4("uProjection", proj);
+
   glBindVertexArray(vao_);
-  glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_INT, nullptr);
+
+  const std::size_t cubeCount =
+      sizeof(cubePositions) / sizeof(cubePositions[0]);
+  for (std::size_t i = 0; i < cubeCount; ++i) {
+    glm::mat4 model = glm::mat4(1.0f);
+    model = glm::translate(model, cubePositions[i]);
+    float angle = COUNTER + static_cast<float>(i) * 20.0f;
+    model =
+        glm::rotate(model, glm::radians(angle), glm::vec3(0.5f, 1.0f, 0.0f));
+    shader_->setMat4("uModel", model);
+    glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_INT, nullptr);
+  }
+  shader_->setMat4("uTransform", trans);
+  COUNTER += 0.5f;
 }
 
 void Application::cleanup() noexcept {
