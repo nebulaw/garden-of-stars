@@ -59,6 +59,7 @@ Application::Application() {
   config.width = 540;
   config.height = 320;
   config.title = "Garden of Stars";
+  config.vsync = true;
 
   window_ = std::make_unique<Window>(config);
   window_->setResizeCallback(
@@ -69,7 +70,9 @@ Application::Application() {
 Application::~Application() { destroy(); }
 
 int Application::run() {
+  time_.reset();
   while (!window_->shouldClose()) {
+    time_.tick();
     window_->pollEvents();
     processInput();
     renderFrame();
@@ -143,6 +146,8 @@ float ANGLE = 0.0f;
 const float RADIUS = 8.0f;
 
 void Application::renderFrame() {
+  const float deltaTime = time_.deltaTime();
+
   glClearColor(0.2f, 0.1f, 0.4f, 1.0f);
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -172,8 +177,8 @@ void Application::renderFrame() {
     glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_INT, nullptr);
   }
   shader_->setMat4("uTransform", trans);
-  COUNTER += 0.5f;
-  ANGLE += 0.02f;
+  COUNTER += 45.0f + deltaTime;
+  ANGLE += 1.0f * deltaTime;
 }
 
 void Application::destroy() noexcept {
@@ -184,8 +189,4 @@ void Application::destroy() noexcept {
   glDeleteBuffers(1, &ebo_);
 
   window_.reset();
-}
-
-void Application::frambufferSizeCallback(GLFWwindow *, int width, int height) {
-  glViewport(0, 0, width, height);
 }
