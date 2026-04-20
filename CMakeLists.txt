@@ -30,6 +30,7 @@ add_executable(garden_of_stars
     src/Application.cpp
     src/Shader.cpp
     src/Camera.cpp
+    src/Window.cpp
 )
 
 set_target_properties(garden_of_stars PROPERTIES OUTPUT_NAME "gos")

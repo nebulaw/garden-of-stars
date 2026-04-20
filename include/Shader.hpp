@@ -1,5 +1,4 @@
-#ifndef SHADER_H
-#define SHADER_H
+#pragma once
 
 #include <filesystem>
 #include <string>
@@ -52,5 +51,3 @@ private:
 
   void destroy() noexcept;
 };
-
-#endif // SHADER_H

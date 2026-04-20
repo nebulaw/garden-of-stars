@@ -1,5 +1,5 @@
-#include "Application.h"
-#include "Shader.h"
+#include "Application.hpp"
+#include "Shader.hpp"
 
 #include <cstddef>
 #include <random>
@@ -14,7 +14,6 @@
 
 #include <filesystem>
 #include <memory>
-#include <stdexcept>
 
 float vertices[] = {
     // positions          // colors
@@ -45,67 +44,46 @@ unsigned int indices[] = {
 float COUNTER = 0.0;
 
 glm::vec3 cubePositions[] = {
-    glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f),
-    glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f),
-    glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f),
-    glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f),
+    glm::vec3(0.0f, 0.0f, 0.0f),
+    // glm::vec3(0.0f, 0.0f, 0.0f),
+    // glm::vec3(0.0f, 0.0f, 0.0f),
+    // glm::vec3(0.0f, 0.0f, 0.0f),
+    // glm::vec3(0.0f, 0.0f, 0.0f),
+    // glm::vec3(0.0f, 0.0f, 0.0f),
+    // glm::vec3(0.0f, 0.0f, 0.0f),
+    // glm::vec3(0.0f, 0.0f, 0.0f),
 };
 
 Application::Application() {
-  initWindow();
-  initGL();
+  Window::Config config;
+  config.width = 540;
+  config.height = 320;
+  config.title = "Garden of Stars";
+
+  window_ = std::make_unique<Window>(config);
+  window_->setResizeCallback(
+      [this](int width, int height) { camera_.setViewport(width, height); });
   initScene();
 }
 
-Application::~Application() { cleanup(); }
+Application::~Application() { destroy(); }
 
 int Application::run() {
-  while (!glfwWindowShouldClose(window_)) {
+  while (!window_->shouldClose()) {
+    window_->pollEvents();
     processInput();
     renderFrame();
-    glfwSwapBuffers(window_);
-    glfwPollEvents();
+    window_->swapBuffers();
   }
   return 0;
 }
 
-void Application::initWindow() {
-  if (!glfwInit()) {
-    throw std::runtime_error("Failed to initialize GLFW!");
-  }
-
-  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
-  glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-  glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
-
-  window_ = glfwCreateWindow(400, 320, "Garden of Stars", NULL, NULL);
-  if (window_ == NULL) {
-    glfwTerminate();
-    throw std::runtime_error("Failed to create GLFW window!");
-  }
-
-  glfwMakeContextCurrent(window_);
-  glfwSetFramebufferSizeCallback(window_, frambufferSizeCallback);
-}
-
-void Application::initGL() {
-  if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-    throw std::runtime_error("Failed to initialize GLAD!");
-  }
-
-  int framebufferWidth = 0;
-  int framebufferHeight = 0;
-  glfwGetFramebufferSize(window_, &framebufferWidth, &framebufferHeight);
-  frambufferSizeCallback(window_, framebufferWidth, framebufferHeight);
-
-  camera_.setViewport(framebufferWidth, framebufferHeight);
+void Application::initScene() {
+  camera_.setViewport(window_->width(), window_->height());
   camera_.setPerspective(45.0f, 0.1f, 100.0f);
   camera_.setPosition(glm::vec3(0.0f, 0.0f, 2.0f));
   camera_.setTarget(glm::vec3(0.0f, 0.0f, 0.0f));
-}
 
-void Application::initScene() {
   glGenVertexArrays(1, &vao_);
   glGenBuffers(1, &vbo_);
   glGenBuffers(1, &ebo_);
@@ -131,9 +109,9 @@ void Application::initScene() {
   std::random_device rd;
   std::mt19937 gen(rd());
 
-  std::uniform_real_distribution<float> distX(-5.0f, 5.0f);
-  std::uniform_real_distribution<float> distY(-3.0f, 3.0f);
-  std::uniform_real_distribution<float> distZ(-15.0f, -2.0f);
+  std::uniform_real_distribution<float> distX(0.0f, 0.0f);
+  std::uniform_real_distribution<float> distY(0.0f, 0.0f);
+  std::uniform_real_distribution<float> distZ(-5.0f, -4.0f);
 
   for (auto &pos : cubePositions) {
     pos = glm::vec3(distX(gen), distY(gen), distZ(gen));
@@ -145,12 +123,12 @@ void Application::initScene() {
 }
 
 void Application::processInput() {
-  if (glfwGetKey(window_, GLFW_KEY_ESCAPE) == GLFW_PRESS ||
-      glfwGetKey(window_, GLFW_KEY_Q) == GLFW_PRESS) {
-    glfwSetWindowShouldClose(window_, 1);
+  if (window_->getKey(GLFW_KEY_ESCAPE) == GLFW_PRESS ||
+      window_->getKey(GLFW_KEY_Q) == GLFW_PRESS) {
+    window_->setShouldClose();
   }
 
-  const bool reloadIsDown = glfwGetKey(window_, GLFW_KEY_R) == GLFW_PRESS;
+  const bool reloadIsDown = window_->getKey(GLFW_KEY_R) == GLFW_PRESS;
   if (reloadIsDown && !reloadWasDown_) {
     try {
       shader_->reload();
@@ -161,9 +139,15 @@ void Application::processInput() {
   reloadWasDown_ = reloadIsDown;
 }
 
+float ANGLE = 0.0f;
+const float RADIUS = 8.0f;
+
 void Application::renderFrame() {
   glClearColor(0.2f, 0.1f, 0.4f, 1.0f);
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+  glm::vec3 tCamera = glm::vec3(0, RADIUS * sin(ANGLE), RADIUS * cos(ANGLE));
+  camera_.setPosition(tCamera);
 
   const glm::mat4 view = camera_.viewMatrix();
   const glm::mat4 proj = camera_.projectionMatrix();
@@ -189,32 +173,17 @@ void Application::renderFrame() {
   }
   shader_->setMat4("uTransform", trans);
   COUNTER += 0.5f;
+  ANGLE += 0.02f;
 }
 
-void Application::cleanup() noexcept {
+void Application::destroy() noexcept {
   shader_.reset();
 
-  if (vao_ != 0) {
-    glDeleteVertexArrays(1, &vao_);
-    vao_ = 0;
-  }
+  glDeleteVertexArrays(1, &vao_);
+  glDeleteBuffers(1, &vbo_);
+  glDeleteBuffers(1, &ebo_);
 
-  if (vbo_ != 0) {
-    glDeleteBuffers(1, &vbo_);
-    vbo_ = 0;
-  }
-
-  if (ebo_ != 0) {
-    glDeleteBuffers(1, &ebo_);
-    ebo_ = 0;
-  }
-
-  if (window_ != nullptr) {
-    glfwDestroyWindow(window_);
-    window_ = nullptr;
-  }
-
-  glfwTerminate();
+  window_.reset();
 }
 
 void Application::frambufferSizeCallback(GLFWwindow *, int width, int height) {

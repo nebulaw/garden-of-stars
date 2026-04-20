@@ -1,6 +1,7 @@
 #pragma once
 
-#include "Camera.h"
+#include "Camera.hpp"
+#include "Window.hpp"
 
 #include <memory>
 
@@ -20,16 +21,14 @@ public:
   int run();
 
 private:
-  void initWindow();
-  void initGL();
   void initScene();
   void processInput();
   void renderFrame();
-  void cleanup() noexcept;
+  void destroy() noexcept;
 
   static void frambufferSizeCallback(GLFWwindow *window, int width, int height);
 
-  GLFWwindow *window_ = nullptr;
+  std::unique_ptr<Window> window_ = nullptr;
 
   unsigned int vao_ = 0;
   unsigned int vbo_ = 0;
