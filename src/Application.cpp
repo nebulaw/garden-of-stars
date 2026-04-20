@@ -70,6 +70,8 @@ Application::Application() {
 Application::~Application() { destroy(); }
 
 int Application::run() {
+  // time_.setTargetFPS(60.0f);
+  time_.setFixedMode(55.0f);
   time_.reset();
   while (!window_->shouldClose()) {
     time_.tick();
@@ -177,7 +179,7 @@ void Application::renderFrame() {
     glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_INT, nullptr);
   }
   shader_->setMat4("uTransform", trans);
-  COUNTER += 45.0f + deltaTime;
+  COUNTER += 45.0f * deltaTime;
   ANGLE += 1.0f * deltaTime;
 }
 
